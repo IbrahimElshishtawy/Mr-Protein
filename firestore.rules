@@ -1,0 +1,537 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — MR PROTEIN Haircare Platform
+// ===============================================================
+//
+// Collection: products/{productId}
+//   - id: string (optional, <= 128)
+//   - slug: string (required, 1..200)
+//   - sku: string (required, 1..100)
+//   - packagingBrand: string (required, 1..200)
+//   - name: map { ar: string, en: string } (required)
+//   - shortDescription: map { ar: string, en: string } (required)
+//   - description: map { ar: string, en: string } (required)
+//   - categoryId: string (required, 1..128)
+//   - collectionIds: list<string> (required, <= 50)
+//   - price: number | null (required, >= 0 if number)
+//   - compareAtPrice: number | null (optional, >= 0 if number)
+//   - currency: string (required, 1..10)
+//   - availability: string (required, in ['in_stock', 'low_stock', 'out_of_stock', 'pre_order', 'unknown'])
+//   - sizeText: string (optional, <= 100)
+//   - images: list<map> (required, <= 30)
+//   - benefits: map { ar: list, en: list } (required)
+//   - ingredients: map (required)
+//   - usageInstructions: map { ar: list, en: list } (required)
+//   - hairTypes: list<map> (required, <= 30)
+//   - isBestSeller: bool (optional)
+//   - isFeatured: bool (optional)
+//   - published: bool (required)
+//   - missingFields: list<string> (required, <= 50)
+//   - updatedAt: string (optional, <= 50)
+//
+// Collection: categories/{categoryId}
+//   - id: string (optional, <= 128)
+//   - slug: string (required, 1..200)
+//   - name: map { ar: string, en: string } (required)
+//   - description: map { ar: string, en: string } (required)
+//   - order: number (required, >= 0)
+//   - published: bool (required)
+//   - updatedAt: string (optional, <= 50)
+//
+// Collection: collections/{collectionId}
+//   - id: string (optional, <= 128)
+//   - slug: string (required, 1..200)
+//   - name: map { ar: string, en: string } (required)
+//   - subtitle: map { ar: string, en: string } (required)
+//   - description: map { ar: string, en: string } (required)
+//   - image: string (required, <= 1000)
+//   - featured: bool (required)
+//   - published: bool (required)
+//   - updatedAt: string (optional, <= 50)
+//
+// Collection: bundles/{bundleId}
+//   - id: string (optional, <= 128)
+//   - slug: string (required, 1..200)
+//   - name: map { ar: string, en: string } (required)
+//   - description: map { ar: string, en: string } (required)
+//   - productIds: list<string> (required, <= 50)
+//   - price: number | null (required, >= 0 if number)
+//   - compareAtPrice: number | null (optional, >= 0 if number)
+//   - currency: string (required, 1..10)
+//   - availability: string (required, in ['in_stock', 'low_stock', 'out_of_stock', 'pre_order', 'unknown'])
+//   - image: string (required, <= 1000)
+//   - published: bool (required)
+//   - missingFields: list<string> (required, <= 50)
+//   - updatedAt: string (optional, <= 50)
+//
+// Collection: articles/{articleId}
+//   - id: string (optional, <= 128)
+//   - slug: string (required, 1..200)
+//   - title: map { ar: string, en: string } (required)
+//   - excerpt: map { ar: string, en: string } (required)
+//   - content: map { ar: string, en: string } (required)
+//   - category: map { ar: string, en: string } (required)
+//   - readTimeMinutes: number (required, > 0)
+//   - coverImage: string (required, <= 1000)
+//   - relatedProductIds: list<string> (required, <= 50)
+//   - publishedAt: string (required, <= 50)
+//   - published: bool (required)
+//   - updatedAt: string (optional, <= 50)
+//
+// Collection: testimonials/{testimonialId}
+//   - id: string (optional, <= 128)
+//   - customerName: string (required, 1..120)
+//   - city: string (required, 1..120)
+//   - quote: map { ar: string, en: string } (required)
+//   - productId: string (optional, <= 128)
+//   - verified: bool (required)
+//   - published: bool (required)
+//   - updatedAt: string (optional, <= 50)
+//
+// Collection: promotions/{promotionId}
+//   - id: string (optional, <= 128)
+//   - title: map { ar: string, en: string } (required)
+//   - code: string (optional, <= 50)
+//   - description: map { ar: string, en: string } (required)
+//   - discountPercent: number | null (optional, 0..100)
+//   - active: bool (required)
+//   - startsAt: string (optional, <= 50)
+//   - endsAt: string (optional, <= 50)
+//   - updatedAt: string (optional, <= 50)
+//
+// Collection: siteSettings/{settingId} (typically 'main')
+//   - brandName: string (required, 1..100)
+//   - whatsappNumber: string (optional, <= 30)
+//   - whatsappBusinessHours: map { ar: string, en: string } (optional)
+//   - currency: string (required, 1..10)
+//   - deliveryFee: number | null (optional, >= 0)
+//   - freeDeliveryThreshold: number | null (optional, >= 0)
+//   - governorates: list<string> (optional, <= 50)
+//   - contactEmail: string (optional, <= 200)
+//   - instagramUrl: string (optional, <= 500)
+//   - facebookUrl: string (optional, <= 500)
+//   - tiktokUrl: string (optional, <= 500)
+//   - heroTitle: map { ar: string, en: string } (optional)
+//   - heroSubtitle: map { ar: string, en: string } (optional)
+//   - heroImage: string (optional, <= 1000)
+//   - showTestimonials: bool (required)
+//   - updatedAt: string (optional, <= 50)
+//
+// Collection: orders/{orderId} (private — admin read/write only; public via Admin SDK)
+//   - id, orderRef, customer, items, subtotal, deliveryCost, total,
+//     hasUnpricedItems, currency, status, adminNotes, publicNote, createdAt, updatedAt
+//
+// Collection: customers/{customerId} (private — admin read/write only)
+//   - id, name, phone, governorate, city, ordersCount, lastOrderRef, lastOrderAt, updatedAt
+//
+// Collection: orderStatusHistory/{historyId} (private — admin read/write only)
+//   - id, orderId, orderRef, fromStatus, toStatus, note, changedBy, changedAt
+//
+// Collection: adminUsers/{userId} (read by admin or owner; write denied — Admin SDK only)
+//   - uid, email, role, provisionedAt
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Verified via trusted Firebase Auth custom claims only (never client-side fields)
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.admin == true ||
+        request.auth.token.role == 'admin'
+      );
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) || isValidString(data[field], minLen, maxLen);
+    }
+
+    function isValidOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isValidNullableNumber(val, minVal) {
+      return val == null || (val is number && val >= minVal);
+    }
+
+    function isValidOptionalNullableNumber(data, field, minVal) {
+      return !(field in data) || isValidNullableNumber(data[field], minVal);
+    }
+
+    function isValidList(val, maxSize) {
+      return val is list && val.size() <= maxSize;
+    }
+
+    function isValidLocalizedText(obj, maxLen) {
+      return obj is map &&
+        obj.keys().hasAll(['ar', 'en']) &&
+        obj.keys().hasOnly(['ar', 'en']) &&
+        obj.ar is string && obj.ar.size() <= maxLen &&
+        obj.en is string && obj.en.size() <= maxLen;
+    }
+
+    function isValidAvailability(val) {
+      return val in ['in_stock', 'low_stock', 'out_of_stock', 'pre_order', 'unknown'];
+    }
+
+    function isValidOrderStatus(val) {
+      return val in ['pending', 'contacted', 'confirmed', 'preparing', 'ready', 'completed', 'cancelled'];
+    }
+
+    // ===============================================================
+    // Domain Validators (enforced on both create and update)
+    // ===============================================================
+
+    function isValidProduct(data) {
+      return hasOnlyAllowedFields([
+          'id', 'slug', 'sku', 'packagingBrand', 'name', 'shortDescription',
+          'description', 'categoryId', 'collectionIds', 'price', 'compareAtPrice',
+          'currency', 'availability', 'sizeText', 'images', 'benefits',
+          'ingredients', 'usageInstructions', 'hairTypes', 'isBestSeller',
+          'isFeatured', 'published', 'missingFields', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'slug', 'sku', 'packagingBrand', 'name', 'shortDescription',
+          'description', 'categoryId', 'collectionIds', 'price', 'currency',
+          'availability', 'images', 'benefits', 'ingredients',
+          'usageInstructions', 'hairTypes', 'published', 'missingFields'
+        ]) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidString(data.slug, 1, 200) &&
+        isValidString(data.sku, 1, 100) &&
+        isValidString(data.packagingBrand, 1, 200) &&
+        isValidLocalizedText(data.name, 300) &&
+        isValidLocalizedText(data.shortDescription, 1000) &&
+        isValidLocalizedText(data.description, 10000) &&
+        isValidString(data.categoryId, 1, 128) &&
+        isValidList(data.collectionIds, 50) &&
+        isValidNullableNumber(data.price, 0) &&
+        isValidOptionalNullableNumber(data, 'compareAtPrice', 0) &&
+        isValidString(data.currency, 1, 10) &&
+        isValidAvailability(data.availability) &&
+        isValidOptionalString(data, 'sizeText', 0, 100) &&
+        isValidList(data.images, 30) &&
+        data.benefits is map &&
+        data.ingredients is map &&
+        data.usageInstructions is map &&
+        isValidList(data.hairTypes, 30) &&
+        isValidOptionalBool(data, 'isBestSeller') &&
+        isValidOptionalBool(data, 'isFeatured') &&
+        data.published is bool &&
+        isValidList(data.missingFields, 50) &&
+        isValidOptionalString(data, 'updatedAt', 1, 50);
+    }
+
+    function isValidCategory(data) {
+      return hasOnlyAllowedFields(['id', 'slug', 'name', 'description', 'order', 'published', 'updatedAt']) &&
+        hasRequiredFields(['slug', 'name', 'description', 'order', 'published']) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidString(data.slug, 1, 200) &&
+        isValidLocalizedText(data.name, 200) &&
+        isValidLocalizedText(data.description, 2000) &&
+        data.order is number && data.order >= 0 &&
+        data.published is bool &&
+        isValidOptionalString(data, 'updatedAt', 1, 50);
+    }
+
+    function isValidCollection(data) {
+      return hasOnlyAllowedFields([
+          'id', 'slug', 'name', 'subtitle', 'description', 'image',
+          'featured', 'published', 'updatedAt'
+        ]) &&
+        hasRequiredFields(['slug', 'name', 'subtitle', 'description', 'image', 'featured', 'published']) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidString(data.slug, 1, 200) &&
+        isValidLocalizedText(data.name, 200) &&
+        isValidLocalizedText(data.subtitle, 500) &&
+        isValidLocalizedText(data.description, 3000) &&
+        isValidString(data.image, 0, 1000) &&
+        data.featured is bool &&
+        data.published is bool &&
+        isValidOptionalString(data, 'updatedAt', 1, 50);
+    }
+
+    function isValidBundle(data) {
+      return hasOnlyAllowedFields([
+          'id', 'slug', 'name', 'description', 'productIds', 'price',
+          'compareAtPrice', 'currency', 'availability', 'image',
+          'published', 'missingFields', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'slug', 'name', 'description', 'productIds', 'price',
+          'currency', 'availability', 'image', 'published', 'missingFields'
+        ]) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidString(data.slug, 1, 200) &&
+        isValidLocalizedText(data.name, 300) &&
+        isValidLocalizedText(data.description, 5000) &&
+        isValidList(data.productIds, 50) &&
+        isValidNullableNumber(data.price, 0) &&
+        isValidOptionalNullableNumber(data, 'compareAtPrice', 0) &&
+        isValidString(data.currency, 1, 10) &&
+        isValidAvailability(data.availability) &&
+        isValidString(data.image, 0, 1000) &&
+        data.published is bool &&
+        isValidList(data.missingFields, 50) &&
+        isValidOptionalString(data, 'updatedAt', 1, 50);
+    }
+
+    function isValidArticle(data) {
+      return hasOnlyAllowedFields([
+          'id', 'slug', 'title', 'excerpt', 'content', 'category',
+          'readTimeMinutes', 'coverImage', 'relatedProductIds',
+          'publishedAt', 'published', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'slug', 'title', 'excerpt', 'content', 'category',
+          'readTimeMinutes', 'coverImage', 'relatedProductIds',
+          'publishedAt', 'published'
+        ]) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidString(data.slug, 1, 200) &&
+        isValidLocalizedText(data.title, 300) &&
+        isValidLocalizedText(data.excerpt, 1000) &&
+        isValidLocalizedText(data.content, 50000) &&
+        isValidLocalizedText(data.category, 100) &&
+        data.readTimeMinutes is number && data.readTimeMinutes > 0 && data.readTimeMinutes <= 180 &&
+        isValidString(data.coverImage, 0, 1000) &&
+        isValidList(data.relatedProductIds, 50) &&
+        isValidString(data.publishedAt, 1, 50) &&
+        data.published is bool &&
+        isValidOptionalString(data, 'updatedAt', 1, 50);
+    }
+
+    function isValidTestimonial(data) {
+      return hasOnlyAllowedFields([
+          'id', 'customerName', 'city', 'quote', 'productId',
+          'verified', 'published', 'updatedAt'
+        ]) &&
+        hasRequiredFields(['customerName', 'city', 'quote', 'verified', 'published']) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidString(data.customerName, 1, 120) &&
+        isValidString(data.city, 1, 120) &&
+        isValidLocalizedText(data.quote, 2000) &&
+        isValidOptionalString(data, 'productId', 0, 128) &&
+        data.verified is bool &&
+        data.published is bool &&
+        isValidOptionalString(data, 'updatedAt', 1, 50);
+    }
+
+    function isValidPromotion(data) {
+      return hasOnlyAllowedFields([
+          'id', 'title', 'code', 'description', 'discountPercent',
+          'active', 'startsAt', 'endsAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields(['title', 'description', 'active']) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidLocalizedText(data.title, 300) &&
+        isValidOptionalString(data, 'code', 0, 50) &&
+        isValidLocalizedText(data.description, 2000) &&
+        (!('discountPercent' in data) || data.discountPercent == null ||
+          (data.discountPercent is number && data.discountPercent >= 0 && data.discountPercent <= 100)) &&
+        data.active is bool &&
+        isValidOptionalString(data, 'startsAt', 0, 50) &&
+        isValidOptionalString(data, 'endsAt', 0, 50) &&
+        isValidOptionalString(data, 'updatedAt', 1, 50);
+    }
+
+    function isValidSiteSettings(data) {
+      return hasOnlyAllowedFields([
+          'brandName', 'whatsappNumber', 'whatsappBusinessHours', 'currency',
+          'deliveryFee', 'freeDeliveryThreshold', 'governorates', 'contactEmail',
+          'instagramUrl', 'facebookUrl', 'tiktokUrl', 'heroTitle',
+          'heroSubtitle', 'heroImage', 'showTestimonials', 'updatedAt'
+        ]) &&
+        hasRequiredFields(['brandName', 'currency', 'showTestimonials']) &&
+        isValidString(data.brandName, 1, 100) &&
+        isValidOptionalString(data, 'whatsappNumber', 0, 30) &&
+        (!('whatsappBusinessHours' in data) || isValidLocalizedText(data.whatsappBusinessHours, 300)) &&
+        isValidString(data.currency, 1, 10) &&
+        isValidOptionalNullableNumber(data, 'deliveryFee', 0) &&
+        isValidOptionalNullableNumber(data, 'freeDeliveryThreshold', 0) &&
+        (!('governorates' in data) || isValidList(data.governorates, 50)) &&
+        isValidOptionalString(data, 'contactEmail', 0, 200) &&
+        isValidOptionalString(data, 'instagramUrl', 0, 500) &&
+        isValidOptionalString(data, 'facebookUrl', 0, 500) &&
+        isValidOptionalString(data, 'tiktokUrl', 0, 500) &&
+        (!('heroTitle' in data) || isValidLocalizedText(data.heroTitle, 300)) &&
+        (!('heroSubtitle' in data) || isValidLocalizedText(data.heroSubtitle, 1000)) &&
+        isValidOptionalString(data, 'heroImage', 0, 1000) &&
+        data.showTestimonials is bool &&
+        isValidOptionalString(data, 'updatedAt', 1, 50);
+    }
+
+    function isValidOrder(data) {
+      return hasOnlyAllowedFields([
+          'id', 'orderRef', 'customer', 'items', 'subtotal', 'deliveryCost',
+          'total', 'hasUnpricedItems', 'currency', 'status', 'adminNotes',
+          'publicNote', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'orderRef', 'customer', 'items', 'hasUnpricedItems',
+          'currency', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidString(data.orderRef, 1, 50) &&
+        data.customer is map &&
+        isValidList(data.items, 100) &&
+        isValidOptionalNullableNumber(data, 'subtotal', 0) &&
+        isValidOptionalNullableNumber(data, 'deliveryCost', 0) &&
+        isValidOptionalNullableNumber(data, 'total', 0) &&
+        data.hasUnpricedItems is bool &&
+        isValidString(data.currency, 1, 10) &&
+        isValidOrderStatus(data.status) &&
+        isValidOptionalString(data, 'adminNotes', 0, 2000) &&
+        isValidOptionalString(data, 'publicNote', 0, 1000) &&
+        isValidString(data.createdAt, 1, 50) &&
+        isValidString(data.updatedAt, 1, 50);
+    }
+
+    function isValidCustomer(data) {
+      return hasOnlyAllowedFields([
+          'id', 'name', 'phone', 'governorate', 'city',
+          'ordersCount', 'lastOrderRef', 'lastOrderAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'name', 'phone', 'governorate', 'city',
+          'ordersCount', 'lastOrderRef', 'lastOrderAt'
+        ]) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidString(data.name, 1, 150) &&
+        isValidString(data.phone, 1, 30) &&
+        isValidString(data.governorate, 1, 100) &&
+        isValidString(data.city, 1, 100) &&
+        data.ordersCount is number && data.ordersCount >= 0 &&
+        isValidString(data.lastOrderRef, 1, 50) &&
+        isValidString(data.lastOrderAt, 1, 50) &&
+        isValidOptionalString(data, 'updatedAt', 1, 50);
+    }
+
+    function isValidOrderStatusHistory(data) {
+      return hasOnlyAllowedFields([
+          'id', 'orderId', 'orderRef', 'fromStatus', 'toStatus',
+          'note', 'changedBy', 'changedAt'
+        ]) &&
+        hasRequiredFields(['orderId', 'orderRef', 'toStatus', 'changedBy', 'changedAt']) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidString(data.orderId, 1, 128) &&
+        isValidString(data.orderRef, 1, 50) &&
+        (!('fromStatus' in data) || data.fromStatus == null || isValidOrderStatus(data.fromStatus)) &&
+        isValidOrderStatus(data.toStatus) &&
+        isValidOptionalString(data, 'note', 0, 1000) &&
+        isValidString(data.changedBy, 1, 200) &&
+        isValidString(data.changedAt, 1, 50);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Public published-only read collections; admin full read/write
+    match /products/{productId} {
+      allow read: if isAdmin() || resource.data.published == true;
+      allow create, update: if isAdmin() && isValidProduct(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /categories/{categoryId} {
+      allow read: if isAdmin() || resource.data.published == true;
+      allow create, update: if isAdmin() && isValidCategory(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /collections/{collectionId} {
+      allow read: if isAdmin() || resource.data.published == true;
+      allow create, update: if isAdmin() && isValidCollection(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /bundles/{bundleId} {
+      allow read: if isAdmin() || resource.data.published == true;
+      allow create, update: if isAdmin() && isValidBundle(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /articles/{articleId} {
+      allow read: if isAdmin() || resource.data.published == true;
+      allow create, update: if isAdmin() && isValidArticle(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /testimonials/{testimonialId} {
+      allow read: if isAdmin() || resource.data.published == true;
+      allow create, update: if isAdmin() && isValidTestimonial(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Active promotions readable publicly; admin full read/write
+    match /promotions/{promotionId} {
+      allow read: if isAdmin() || resource.data.active == true;
+      allow create, update: if isAdmin() && isValidPromotion(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Public store settings only (no PII or secrets stored here)
+    match /siteSettings/{settingId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidSiteSettings(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Private operational collections (public order creation/tracking via Admin SDK only)
+    match /orders/{orderId} {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin() && isValidOrder(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /customers/{customerId} {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin() && isValidCustomer(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /orderStatusHistory/{historyId} {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin() && isValidOrderStatusHistory(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Admin user registry (provisioned via Admin SDK script only)
+    match /adminUsers/{userId} {
+      allow read: if isAdmin() || isOwner(userId);
+      allow write: if false;
+    }
+
+    // Default deny-all fallback
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

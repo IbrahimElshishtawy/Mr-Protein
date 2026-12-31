@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg-canvas: #faf8f5;
+  --color-bg-surface: #f5efe6;
+  --color-bg-blush: #ead9d2;
+  --color-bg-dark: #2a1e17;
+  --color-text-primary: #2a1e17;
+  --color-text-secondary: #6b5b51;
+  --color-text-gold: #8f7139;
+  --color-accent-gold: #c8a96a;
+  --color-border-subtle: #e4ddd4;
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+  }
+
+  html[dir='rtl'] body {
+    font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
+  html[dir='ltr'] body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  html[dir='rtl'] .font-editorial {
+    font-family: 'Amiri', 'IBM Plex Sans Arabic', serif;
+    letter-spacing: 0;
+  }
+
+  html[dir='ltr'] .font-editorial {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-text-gold);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
