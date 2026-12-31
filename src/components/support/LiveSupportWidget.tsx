@@ -180,7 +180,12 @@ export function LiveSupportWidget() {
     }
   };
 
-  const isOnline = settings.onlineAdminCount > 0;
+  const hasFreshHeartbeat = Boolean(
+    settings.lastOnlineHeartbeatAt &&
+      !Number.isNaN(Date.parse(settings.lastOnlineHeartbeatAt)) &&
+      Date.now() - Date.parse(settings.lastOnlineHeartbeatAt) < 5 * 60 * 1000
+  );
+  const isOnline = settings.onlineAdminCount > 0 && hasFreshHeartbeat;
 
   return (
     <div className="fixed bottom-5 end-5 z-50">

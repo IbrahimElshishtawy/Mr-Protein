@@ -41,7 +41,7 @@ export function BagPage() {
                   <img
                     src={item.image}
                     alt={item.name[lang]}
-                    className="h-24 w-20 shrink-0 bg-brand-surface object-cover"
+                    className="h-24 w-20 shrink-0 bg-brand-surface object-contain p-1"
                   />
                   <div>
                     <p className="text-xs text-brand-gold-accessible">{item.packagingBrand}</p>

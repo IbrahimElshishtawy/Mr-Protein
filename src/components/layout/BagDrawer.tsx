@@ -68,7 +68,7 @@ export function BagDrawer() {
                   <img
                     src={item.image}
                     alt={item.name[lang]}
-                    className="h-20 w-16 shrink-0 rounded-[2px] bg-brand-surface object-cover"
+                    className="h-20 w-16 shrink-0 rounded-[2px] bg-brand-surface object-contain p-1"
                   />
                   <div className="flex flex-1 flex-col justify-between">
                     <div className="flex items-start justify-between gap-2">

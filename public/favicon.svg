@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MR PROTEIN">
+  <rect width="512" height="512" rx="64" fill="#2A1E17"/>
+  <rect x="28" y="28" width="456" height="456" rx="44" fill="none" stroke="#C8A96A" stroke-width="6" stroke-opacity="0.75"/>
+  <text x="256" y="302" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="210" font-weight="600" letter-spacing="10" fill="#C8A96A">MP</text>
+  <line x1="156" y1="354" x2="356" y2="354" stroke="#C8A96A" stroke-width="4" stroke-opacity="0.65"/>
+</svg>

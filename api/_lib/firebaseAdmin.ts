@@ -96,6 +96,15 @@ export function generateOrderRef(): string {
 }
 
 export function getClientIp(req: VercelRequest): string {
+  // Prefer Vercel's trusted edge header so spoofed client headers cannot bypass IP rate limits
+  const vercelIp = req.headers['x-vercel-forwarded-for'];
+  if (typeof vercelIp === 'string' && vercelIp.trim()) {
+    return vercelIp.split(',')[0].trim();
+  }
+  const realIp = req.headers['x-real-ip'];
+  if (typeof realIp === 'string' && realIp.trim()) {
+    return realIp.trim();
+  }
   const forwarded = req.headers['x-forwarded-for'];
   if (typeof forwarded === 'string' && forwarded.trim()) {
     return forwarded.split(',')[0].trim();

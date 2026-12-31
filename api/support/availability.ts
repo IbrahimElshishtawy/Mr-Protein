@@ -45,6 +45,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         uid: authUser.uid,
         email: authUser.email || '',
         isOnline: parsed.data.isOnline,
+        ...(parsed.data.isOnline ? { lastHeartbeatAt: nowIso } : {}),
         updatedAt: nowIso,
       },
       { merge: true }
@@ -54,6 +55,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       settingsRef,
       {
         onlineAdminCount: nextCount,
+        ...(parsed.data.isOnline ? { lastOnlineHeartbeatAt: nowIso } : {}),
         updatedAt: nowIso,
       },
       { merge: true }
@@ -62,5 +64,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return nextCount;
   });
 
-  return res.status(200).json({ ok: true, isOnline: parsed.data.isOnline, onlineAdminCount });
+  return res.status(200).json({
+    ok: true,
+    isOnline: parsed.data.isOnline,
+    onlineAdminCount,
+    ...(parsed.data.isOnline ? { lastOnlineHeartbeatAt: nowIso } : {}),
+  });
 }

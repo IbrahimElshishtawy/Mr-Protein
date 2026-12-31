@@ -1,0 +1,758 @@
+{
+  "schemaVersion": "1.0.0",
+  "researchDate": "2026-12-31",
+  "totalOriginalImages": 15,
+  "totalUniqueProducts": 15,
+  "products": [
+    {
+      "id": "butterfly-candy-collagen",
+      "slug": "butterfly-candy-collagen",
+      "originalImageFilename": "WhatsApp Image 2026-12-31 at 3.52.53 PM.jpeg",
+      "imageReferences": {
+        "mainWebp": "/images/products/butterfly-candy-collagen/main.webp",
+        "cardWebp": "/images/products/butterfly-candy-collagen/card.webp",
+        "thumbWebp": "/images/products/butterfly-candy-collagen/thumb.webp",
+        "fallbackJpg": "/images/products/butterfly-candy-collagen/main.jpg",
+        "storagePath": "products/butterfly-candy-collagen/main.webp"
+      },
+      "name": { "ar": "كاندي كولاجين — Butterfly", "en": "Butterfly Candy Collagen" },
+      "brand": "Butterfly",
+      "manufacturer": null,
+      "category": "Protein & Smoothing Treatments",
+      "subcategory": "Collagen Hair Treatment",
+      "productType": "single",
+      "sku": null,
+      "barcode": null,
+      "sizes": ["1000 ml (label also prints 16.9 fl oz - discrepancy)"],
+      "price": null,
+      "discount": null,
+      "inventoryQuantity": null,
+      "shortDescription": {
+        "ar": "علاج عناية وتنعيم للشعر بالكولاجين والبلازما والنياسيناميد وفيتامين C — 0% فورمالديهايد.",
+        "en": "Collagen, Plasma, Niacinamide & Vitamin C hair treatment — 0% Formaldehyde."
+      },
+      "detailedDescription": {
+        "ar": "تركيبة موجهة لروتين تنعيم الشعر من علامة Butterfly بعبوة مضخة، مدوّن على واجهتها احتواؤها على الكولاجين والبلازما والنياسيناميد وفيتامين C وخلوها من الفورمالديهايد (0%) لجميع أنواع الشعر.",
+        "en": "Pump-bottle hair treatment from Butterfly highlighting Collagen, Plasma, Niacinamide, Vitamin C, and 0% Formaldehyde for all hair types."
+      },
+      "features": {
+        "ar": ["0% فورمالديهايد (وفق العبوة)", "مناسب لجميع أنواع الشعر", "عبوة مضخة"],
+        "en": ["0% Formaldehyde (per label)", "For all hair types", "Pump dispenser"]
+      },
+      "benefits": {
+        "manufacturerStated": { "ar": ["عناية لجميع أنواع الشعر بدون فورمالديهايد"], "en": ["For all hair types, 0% Formaldehyde"] },
+        "ingredientSupported": { "ar": ["دعم مظهر النعومة والترطيب واللمعان"], "en": ["Supports conditioning, smoothness, and shine appearance"] },
+        "unverifiedClaims": []
+      },
+      "ingredients": {
+        "fullInci": null,
+        "keyIngredients": [
+          { "en": "Collagen", "ar": "كولاجين", "explanationAr": "يدعم ترطيب الشعر ومظهر مرونته", "explanationEn": "Supports conditioning and hair elasticity appearance" },
+          { "en": "Plasma", "ar": "بلازما", "explanationAr": "مكوّن مسمى تسويقيًا على العبوة دون تفصيل INCI", "explanationEn": "Label-highlighted term without INCI breakdown" },
+          { "en": "Niacinamide", "ar": "نياسيناميد", "explanationAr": "شكل من فيتامين B3 لدعم مظهر صحة الشعر", "explanationEn": "Vitamin B3 derivative supporting hair conditioning" },
+          { "en": "Vitamin C", "ar": "فيتامين C", "explanationAr": "مضاد أكسدة تجميلي شائع لدعم اللمعان", "explanationEn": "Cosmetic antioxidant supporting shine" }
+        ],
+        "source": "Front label packaging inspection (2026-12-31)"
+      },
+      "usageInstructions": {
+        "steps": null,
+        "applicationLocation": null,
+        "recommendedAmount": null,
+        "contactTime": null,
+        "rinsingInstructions": null,
+        "frequency": null,
+        "warnings": ["External use only", "Strand/patch test advised"]
+      },
+      "suitableHairTypes": [{ "ar": "جميع أنواع الشعر", "en": "All Hair Types" }],
+      "safety": {
+        "externalUseOnly": true,
+        "allergyPrecautions": "Perform a strand/patch test prior to full use.",
+        "pregnancyWarning": null,
+        "storageInstructions": "Store in a cool, dry place away from direct sunlight."
+      },
+      "verificationStatus": {
+        "name": "VERIFIED_PACKAGING",
+        "brand": "VERIFIED_PACKAGING",
+        "manufacturer": "NOT_AVAILABLE",
+        "sizes": "UNVERIFIED",
+        "fullInci": "NOT_AVAILABLE",
+        "usageInstructions": "NOT_AVAILABLE",
+        "price": "NOT_AVAILABLE"
+      },
+      "sourceReferences": ["منتجات الشعر/WhatsApp Image 2026-12-31 at 3.52.53 PM.jpeg"]
+    },
+    {
+      "id": "melina-sunbliss-collagen-extra",
+      "slug": "melina-sunbliss-collagen-extra",
+      "originalImageFilename": "WhatsApp Image 2026-12-31 at 3.52.57 PM (1).jpeg",
+      "imageReferences": {
+        "mainWebp": "/images/products/melina-sunbliss-collagen-extra/main.webp",
+        "cardWebp": "/images/products/melina-sunbliss-collagen-extra/card.webp",
+        "thumbWebp": "/images/products/melina-sunbliss-collagen-extra/thumb.webp",
+        "fallbackJpg": "/images/products/melina-sunbliss-collagen-extra/main.jpg",
+        "storagePath": "products/melina-sunbliss-collagen-extra/main.webp"
+      },
+      "name": { "ar": "صن بليس كولاجين إكسترا — Melina", "en": "Melina Sunbliss Collagen Extra" },
+      "brand": "Melina Cosmetics",
+      "manufacturer": null,
+      "category": "Protein & Smoothing Treatments",
+      "subcategory": "Professional Straightening",
+      "productType": "single",
+      "sku": null,
+      "barcode": null,
+      "sizes": ["500 ml (16.9 fl oz)"],
+      "price": null,
+      "discount": null,
+      "inventoryQuantity": null,
+      "shortDescription": {
+        "ar": "علاج فرد وتنعيم احترافي للشعر بالكولاجين — 500 مل.",
+        "en": "Professional hair straightening treatment with Collagen Extra — 500 ml."
+      },
+      "detailedDescription": {
+        "ar": "مستحضر احترافي من خط Sunbliss من Melina Cosmetics بحجم 500 مل مخصص لفرد وتنعيم الشعر الاحترافي.",
+        "en": "500 ml professional hair straightening formula from Melina Cosmetics Sunbliss line featuring Collagen Extra."
+      },
+      "features": {
+        "ar": ["فرد وتنعيم احترافي (وفق العبوة)", "مدعم بالكولاجين", "500 مل"],
+        "en": ["Professional hair straightening (per label)", "Collagen Extra", "500 ml"]
+      },
+      "benefits": {
+        "manufacturerStated": { "ar": ["فرد احترافي للشعر"], "en": ["Professional hair straightening"] },
+        "ingredientSupported": { "ar": ["تحسين ملمس وانسيابية الشعر"], "en": ["Supports smoothness and manageability"] },
+        "unverifiedClaims": []
+      },
+      "ingredients": {
+        "fullInci": null,
+        "keyIngredients": [{ "en": "Collagen", "ar": "كولاجين", "explanationAr": "يدعم نعومة وترطيب الشعر", "explanationEn": "Supports hair conditioning and smoothness" }],
+        "source": "Front label packaging inspection (2026-12-31)"
+      },
+      "usageInstructions": { "steps": null, "applicationLocation": null, "recommendedAmount": null, "contactTime": null, "rinsingInstructions": null, "frequency": null, "warnings": ["External use only"] },
+      "suitableHairTypes": [],
+      "safety": { "externalUseOnly": true, "allergyPrecautions": "Strand test advised prior to thermal application.", "pregnancyWarning": null, "storageInstructions": "Keep out of reach of children in a cool, dry place." },
+      "verificationStatus": { "name": "VERIFIED_PACKAGING", "brand": "VERIFIED_PACKAGING", "manufacturer": "NOT_AVAILABLE", "sizes": "VERIFIED_PACKAGING", "fullInci": "NOT_AVAILABLE", "usageInstructions": "NOT_AVAILABLE", "price": "NOT_AVAILABLE" },
+      "sourceReferences": ["منتجات الشعر/WhatsApp Image 2026-12-31 at 3.52.57 PM (1).jpeg"]
+    },
+    {
+      "id": "melina-sunbliss-biotin-extra",
+      "slug": "melina-sunbliss-biotin-extra",
+      "originalImageFilename": "WhatsApp Image 2026-12-31 at 3.52.57 PM (2).jpeg",
+      "imageReferences": {
+        "mainWebp": "/images/products/melina-sunbliss-biotin-extra/main.webp",
+        "cardWebp": "/images/products/melina-sunbliss-biotin-extra/card.webp",
+        "thumbWebp": "/images/products/melina-sunbliss-biotin-extra/thumb.webp",
+        "fallbackJpg": "/images/products/melina-sunbliss-biotin-extra/main.jpg",
+        "storagePath": "products/melina-sunbliss-biotin-extra/main.webp"
+      },
+      "name": { "ar": "صن بليس بيوتين إكسترا — Melina", "en": "Melina Sunbliss Biotin Extra" },
+      "brand": "Melina Cosmetics",
+      "manufacturer": null,
+      "category": "Protein & Smoothing Treatments",
+      "subcategory": "Professional Straightening",
+      "productType": "single",
+      "sku": null,
+      "barcode": null,
+      "sizes": ["1000 ml (33.8 fl oz)"],
+      "price": null,
+      "discount": null,
+      "inventoryQuantity": null,
+      "shortDescription": {
+        "ar": "علاج فرد احترافي بالبيوتين بحجم صالونات — 1000 مل.",
+        "en": "Salon-size 1000 ml professional hair straightening treatment with Biotin Extra."
+      },
+      "detailedDescription": {
+        "ar": "نسخة البيوتين بحجم 1000 مل من خط Sunbliss الاحترافي التابع لعلامة Melina Cosmetics.",
+        "en": "1000 ml Biotin Extra edition of Melina Cosmetics Sunbliss professional straightening line."
+      },
+      "features": { "ar": ["فرد احترافي للشعر", "بيوتين إكسترا", "عبوة 1000 مل"], "en": ["Professional hair straightening", "Biotin Extra", "1000 ml"] },
+      "benefits": {
+        "manufacturerStated": { "ar": ["فرد احترافي للشعر"], "en": ["Professional hair straightening"] },
+        "ingredientSupported": { "ar": ["دعم مظهر الحيوية واللمعان"], "en": ["Supports glossy, healthy-looking strands"] },
+        "unverifiedClaims": []
+      },
+      "ingredients": {
+        "fullInci": null,
+        "keyIngredients": [{ "en": "Biotin", "ar": "بيوتين", "explanationAr": "فيتامين B7 شائع في مستحضرات العناية بالشعر", "explanationEn": "Vitamin B7 used in hair conditioning care" }],
+        "source": "Front label packaging inspection (2026-12-31)"
+      },
+      "usageInstructions": { "steps": null, "applicationLocation": null, "recommendedAmount": null, "contactTime": null, "rinsingInstructions": null, "frequency": null, "warnings": ["External use only"] },
+      "suitableHairTypes": [],
+      "safety": { "externalUseOnly": true, "allergyPrecautions": "Strand test recommended.", "pregnancyWarning": null, "storageInstructions": "Store in a cool, dry place." },
+      "verificationStatus": { "name": "VERIFIED_PACKAGING", "brand": "VERIFIED_PACKAGING", "manufacturer": "NOT_AVAILABLE", "sizes": "VERIFIED_PACKAGING", "fullInci": "NOT_AVAILABLE", "usageInstructions": "NOT_AVAILABLE", "price": "NOT_AVAILABLE" },
+      "sourceReferences": ["منتجات الشعر/WhatsApp Image 2026-12-31 at 3.52.57 PM (2).jpeg"]
+    },
+    {
+      "id": "melina-hairova-set",
+      "slug": "melina-hairova-set",
+      "originalImageFilename": "WhatsApp Image 2026-12-31 at 3.52.57 PM (3).jpeg",
+      "imageReferences": {
+        "mainWebp": "/images/products/melina-hairova-set/main.webp",
+        "cardWebp": "/images/products/melina-hairova-set/card.webp",
+        "thumbWebp": "/images/products/melina-hairova-set/thumb.webp",
+        "fallbackJpg": "/images/products/melina-hairova-set/main.jpg",
+        "storagePath": "products/melina-hairova-set/main.webp"
+      },
+      "name": { "ar": "مجموعة هيروفا الكاملة — Melina", "en": "Melina Hairova Complete Set" },
+      "brand": "Melina Cosmetics",
+      "manufacturer": null,
+      "category": "Complete Routine Sets",
+      "subcategory": "4-Piece Haircare Routine",
+      "productType": "set",
+      "sku": null,
+      "barcode": null,
+      "sizes": ["Shampoo 1000 ml", "Conditioner 1000 ml", "Hair Mask 1000 ml", "Serum 60 ml"],
+      "price": null,
+      "discount": null,
+      "inventoryQuantity": null,
+      "shortDescription": {
+        "ar": "مجموعة من 4 قطع: شامبو خالٍ من الأملاح والسلفات، بلسم خالٍ من البارابين، ماسك ترطيب عميق، وسيروم بالأرجان والمورينجا.",
+        "en": "4-piece set: Salt & sulfate-free shampoo, paraben-free conditioner, deep mask, and Argan & Moringa serum."
+      },
+      "detailedDescription": {
+        "ar": "روتين عناية متكامل من 4 خطوات من Melina Cosmetics يجمع التنظيف اللطيف والترطيب العميق واللمسة النهائية بزيوت الأرجان والمورينجا.",
+        "en": "Complete 4-step Melina Cosmetics routine combining gentle sulfate-free cleansing, paraben-free conditioning, deep mask hydration, and Argan & Moringa serum."
+      },
+      "features": {
+        "ar": ["شامبو خالٍ من الأملاح والسلفات", "بلسم خالٍ من البارابين", "ماسك ترطيب عميق", "سيروم بالأرجان والمورينجا"],
+        "en": ["Salt & sulfate-free shampoo", "Paraben-free conditioner", "Deep conditioning mask", "Argan & Moringa serum"]
+      },
+      "benefits": {
+        "manufacturerStated": { "ar": ["تنظيف عميق ولطيف على الفروة", "ترطيب ونعومة ولمعان"], "en": ["Deep gentle cleanse", "Moisturizing, soft hair, shine & luster"] },
+        "ingredientSupported": { "ar": ["تغذية الأطراف بزيوت الأرجان والمورينجا"], "en": ["Argan and Moringa oils support strand softness"] },
+        "unverifiedClaims": []
+      },
+      "ingredients": {
+        "fullInci": null,
+        "keyIngredients": [
+          { "en": "Argan Oil", "ar": "زيت الأرجان", "explanationAr": "زيت نباتي مرطب وملمّع للشعر", "explanationEn": "Nourishing botanical oil for softness and shine" },
+          { "en": "Moringa Oil", "ar": "زيت المورينجا", "explanationAr": "زيت خفيف يدعم ترطيب الأطراف", "explanationEn": "Lightweight botanical oil for conditioning" }
+        ],
+        "source": "Front label packaging inspection (2026-12-31)"
+      },
+      "usageInstructions": { "steps": null, "applicationLocation": null, "recommendedAmount": null, "contactTime": null, "rinsingInstructions": null, "frequency": null, "warnings": ["External use only"] },
+      "suitableHairTypes": [{ "ar": "الشعر الباحث عن روتين مرطب خالٍ من السلفات والبارابين", "en": "Hair seeking sulfate-free & paraben-free moisture routine" }],
+      "safety": { "externalUseOnly": true, "allergyPrecautions": "Avoid eye contact.", "pregnancyWarning": null, "storageInstructions": "Store at room temperature away from heat." },
+      "verificationStatus": { "name": "VERIFIED_PACKAGING", "brand": "VERIFIED_PACKAGING", "manufacturer": "NOT_AVAILABLE", "sizes": "VERIFIED_PACKAGING", "fullInci": "NOT_AVAILABLE", "usageInstructions": "NOT_AVAILABLE", "price": "NOT_AVAILABLE" },
+      "sourceReferences": ["منتجات الشعر/WhatsApp Image 2026-12-31 at 3.52.57 PM (3).jpeg"]
+    },
+    {
+      "id": "melina-ceramide",
+      "slug": "melina-ceramide",
+      "originalImageFilename": "WhatsApp Image 2026-12-31 at 3.52.57 PM.jpeg",
+      "imageReferences": {
+        "mainWebp": "/images/products/melina-ceramide/main.webp",
+        "cardWebp": "/images/products/melina-ceramide/card.webp",
+        "thumbWebp": "/images/products/melina-ceramide/thumb.webp",
+        "fallbackJpg": "/images/products/melina-ceramide/main.jpg",
+        "storagePath": "products/melina-ceramide/main.webp"
+      },
+      "name": { "ar": "سيراميد ميلينا — Melina Ceramide", "en": "Melina Ceramide" },
+      "brand": "Melina Cosmetics",
+      "manufacturer": null,
+      "category": "Repair & Ceramide Treatments",
+      "subcategory": "Professional Repair Therapy",
+      "productType": "single",
+      "sku": null,
+      "barcode": null,
+      "sizes": ["1000 ml (33.8 fl oz)"],
+      "price": null,
+      "discount": null,
+      "inventoryQuantity": null,
+      "shortDescription": {
+        "ar": "علاج ترميم وإعادة ترطيب بالبيوتين والكولاجين ومستخلص الكافيار — 0% فورمالديهايد.",
+        "en": "Professional hair reconstruction & rehydrating therapy with Biotin, Collagen & Caviar Extract — 0% Formaldehyde."
+      },
+      "detailedDescription": {
+        "ar": "مستحضر احترافي من Melina Cosmetics بحجم 1000 مل مخصص للاستخدام الاحترافي فقط، يجمع البيوتين والكولاجين ومستخلص الكافيار مع 0% فورمالديهايد.",
+        "en": "1000 ml professional-use-only therapy from Melina Cosmetics with Biotin, Collagen, Caviar Extract, and 0% Formaldehyde."
+      },
+      "features": { "ar": ["للاستخدام الاحترافي فقط", "0% فورمالديهايد", "إعادة ترطيب ولمعان إضافي"], "en": ["Professional Use Only", "0% Formaldehyde", "Rehydrating & extra shine"] },
+      "benefits": {
+        "manufacturerStated": { "ar": ["عناية ترميمية، إعادة ترطيب، ولمعان إضافي"], "en": ["Hair reconstruction therapy, rehydrating, extra shine & repair"] },
+        "ingredientSupported": { "ar": ["دعم مظهر النعومة والترطيب"], "en": ["Supports conditioned, glossy appearance"] },
+        "unverifiedClaims": []
+      },
+      "ingredients": {
+        "fullInci": null,
+        "keyIngredients": [
+          { "en": "Biotin", "ar": "بيوتين", "explanationAr": "يدعم مظهر حيوية الشعر", "explanationEn": "Supports healthy-looking hair" },
+          { "en": "Collagen", "ar": "كولاجين", "explanationAr": "يدعم الترطيب والنعومة", "explanationEn": "Supports hydration and smoothness" },
+          { "en": "Caviar Extract", "ar": "مستخلص الكافيار", "explanationAr": "مستخلص غني للعناية الفاخرة بالشعر", "explanationEn": "Conditioning luxury extract" }
+        ],
+        "source": "Front label packaging inspection (2026-12-31)"
+      },
+      "usageInstructions": { "steps": null, "applicationLocation": null, "recommendedAmount": null, "contactTime": null, "rinsingInstructions": null, "frequency": null, "warnings": ["Professional use only", "External use only"] },
+      "suitableHairTypes": [],
+      "safety": { "externalUseOnly": true, "allergyPrecautions": "Professional strand test advised.", "pregnancyWarning": null, "storageInstructions": "Store in a cool, dry place." },
+      "verificationStatus": { "name": "VERIFIED_PACKAGING", "brand": "VERIFIED_PACKAGING", "manufacturer": "NOT_AVAILABLE", "sizes": "VERIFIED_PACKAGING", "fullInci": "NOT_AVAILABLE", "usageInstructions": "NOT_AVAILABLE", "price": "NOT_AVAILABLE" },
+      "sourceReferences": ["منتجات الشعر/WhatsApp Image 2026-12-31 at 3.52.57 PM.jpeg"]
+    },
+    {
+      "id": "melina-step-one-caviar-cold-treatment",
+      "slug": "melina-step-one-caviar-cold-treatment",
+      "originalImageFilename": "WhatsApp Image 2026-12-31 at 3.52.58 PM (1).jpeg",
+      "imageReferences": {
+        "mainWebp": "/images/products/melina-step-one-caviar-cold-treatment/main.webp",
+        "cardWebp": "/images/products/melina-step-one-caviar-cold-treatment/card.webp",
+        "thumbWebp": "/images/products/melina-step-one-caviar-cold-treatment/thumb.webp",
+        "fallbackJpg": "/images/products/melina-step-one-caviar-cold-treatment/main.jpg",
+        "storagePath": "products/melina-step-one-caviar-cold-treatment/main.webp"
+      },
+      "name": { "ar": "ستيب وان ترميم بارد بالكافيار — Melina", "en": "Melina Step One Caviar Cold Treatment" },
+      "brand": "Melina Cosmetics",
+      "manufacturer": null,
+      "category": "Cold Repair & Masks",
+      "subcategory": "Cold Treatment",
+      "productType": "single_multi_size",
+      "sku": null,
+      "barcode": null,
+      "sizes": ["1000 ml", "500 ml"],
+      "price": null,
+      "discount": null,
+      "inventoryQuantity": null,
+      "shortDescription": {
+        "ar": "ترميم بارد للشعر الجاف والتالف بزبدة الشيا والأفوكادو والأرجان والكيراتين والكولاجين — خالٍ من السلفات وآمن للصبغة.",
+        "en": "Sulfate-free, color-safe cold treatment for dry, damaged hair with Shea Butter, Avocado, Argan, Keratin & Collagen."
+      },
+      "detailedDescription": {
+        "ar": "علاج ترميم بارد بحجمي 1000 مل و500 مل من Melina Cosmetics للشعر الجاف والتالف، خالٍ من السلفات وآمن على الشعر المصبوغ.",
+        "en": "Cold repair treatment in 1000 ml and 500 ml jars from Melina Cosmetics, sulfate-free and color-safe for dry, damaged hair."
+      },
+      "features": { "ar": ["ترميم بارد للشعر الجاف والتالف", "خالٍ من السلفات", "آمن للشعر المصبوغ"], "en": ["For dry, damaged hair", "Sulfate Free", "Color Safe"] },
+      "benefits": {
+        "manufacturerStated": { "ar": ["ترميم وإعادة بناء مظهر الشعر الجاف والتالف"], "en": ["Hair repair & reconstructing for dry, damaged hair"] },
+        "ingredientSupported": { "ar": ["ترطيب وتغذية بالزيوت والزبدة الطبيعية والبروتينات المتحللة"], "en": ["Conditioning via botanical butters/oils and hydrolyzed proteins"] },
+        "unverifiedClaims": []
+      },
+      "ingredients": {
+        "fullInci": null,
+        "keyIngredients": [
+          { "en": "Raw Shea Butter", "ar": "زبدة الشيا الخام", "explanationAr": "مرطب غني للشعر الجاف", "explanationEn": "Rich emollient for dry strands" },
+          { "en": "Avocado Oil", "ar": "زيت الأفوكادو", "explanationAr": "زيت مغذٍ يمنح نعومة", "explanationEn": "Nourishing botanical oil" },
+          { "en": "Argan Oil", "ar": "زيت الأرجان", "explanationAr": "يدعم اللمعان وتقليل الهيشان", "explanationEn": "Supports shine and smoothness" },
+          { "en": "Hydrolyzed Keratin", "ar": "كيراتين متحلل", "explanationAr": "يساعد في تحسين ملمس الخصلات", "explanationEn": "Helps improve strand texture" },
+          { "en": "Collagen", "ar": "كولاجين", "explanationAr": "يدعم الترطيب", "explanationEn": "Supports conditioning" },
+          { "en": "Wheat Protein & Soy Protein", "ar": "بروتين القمح والصويا", "explanationAr": "بروتينات نباتية مرطبة للشعر", "explanationEn": "Plant-derived conditioning proteins" }
+        ],
+        "source": "Front label packaging inspection (2026-12-31)"
+      },
+      "usageInstructions": { "steps": null, "applicationLocation": null, "recommendedAmount": null, "contactTime": null, "rinsingInstructions": null, "frequency": null, "warnings": ["External use only", "Contains wheat/soy protein per label"] },
+      "suitableHairTypes": [{ "ar": "الشعر الجاف والتالف والمصبوغ", "en": "Dry, damaged & color-treated hair" }],
+      "safety": { "externalUseOnly": true, "allergyPrecautions": "Note wheat and soy protein if sensitive.", "pregnancyWarning": null, "storageInstructions": "Store in a cool, dry place." },
+      "verificationStatus": { "name": "VERIFIED_PACKAGING", "brand": "VERIFIED_PACKAGING", "manufacturer": "NOT_AVAILABLE", "sizes": "VERIFIED_PACKAGING", "fullInci": "NOT_AVAILABLE", "usageInstructions": "NOT_AVAILABLE", "price": "NOT_AVAILABLE" },
+      "sourceReferences": ["منتجات الشعر/WhatsApp Image 2026-12-31 at 3.52.58 PM (1).jpeg"]
+    },
+    {
+      "id": "melina-clarifying-detox",
+      "slug": "melina-clarifying-detox",
+      "originalImageFilename": "WhatsApp Image 2026-12-31 at 3.52.58 PM (2).jpeg",
+      "imageReferences": {
+        "mainWebp": "/images/products/melina-clarifying-detox/main.webp",
+        "cardWebp": "/images/products/melina-clarifying-detox/card.webp",
+        "thumbWebp": "/images/products/melina-clarifying-detox/thumb.webp",
+        "fallbackJpg": "/images/products/melina-clarifying-detox/main.jpg",
+        "storagePath": "products/melina-clarifying-detox/main.webp"
+      },
+      "name": { "ar": "ديتوكس ميلينا — Clarifying & Detox", "en": "Melina Clarifying & Detox" },
+      "brand": "Melina Cosmetics",
+      "manufacturer": null,
+      "category": "Shampoos & Scalp Detox",
+      "subcategory": "Clarifying Shampoo",
+      "productType": "single_multi_size",
+      "sku": null,
+      "barcode": null,
+      "sizes": ["1000 ml", "250 ml"],
+      "price": null,
+      "discount": null,
+      "inventoryQuantity": null,
+      "shortDescription": {
+        "ar": "شامبو تنقية عميقة بمستخلص النعناع لإنعاش الفروة وإزالة الشوائب — 1000 مل / 250 مل.",
+        "en": "Deep cleansing & purifying shampoo with Peppermint Extract — 1000 ml / 250 ml."
+      },
+      "detailedDescription": {
+        "ar": "شامبو منقٍ من Melina Cosmetics متوفر بحجمي 1000 مل و250 مل بمستخلص النعناع لتنظيف فروة الرأس وإزالة التراكمات.",
+        "en": "Clarifying shampoo by Melina Cosmetics in 1000 ml and 250 ml bottles with Peppermint Extract."
+      },
+      "features": { "ar": ["تنقية عميقة", "ينعش الفروة", "يزيل الشوائب", "لجميع أنواع الشعر"], "en": ["Deep cleansing", "Refreshes scalp", "Removes impurities", "For all hair types"] },
+      "benefits": {
+        "manufacturerStated": { "ar": ["ينعش فروة الرأس ويزيل التراكمات"], "en": ["Refreshes scalp and removes impurities"] },
+        "ingredientSupported": { "ar": ["مستخلص النعناع يمنح إحساسًا منعشًا"], "en": ["Peppermint extract provides a cooling, fresh sensation"] },
+        "unverifiedClaims": []
+      },
+      "ingredients": {
+        "fullInci": null,
+        "keyIngredients": [{ "en": "Peppermint Extract", "ar": "مستخلص النعناع", "explanationAr": "يمنح انتعاشًا لطيفًا لفروة الرأس", "explanationEn": "Provides a refreshing scalp feel" }],
+        "source": "Front label packaging inspection (2026-12-31)"
+      },
+      "usageInstructions": { "steps": null, "applicationLocation": null, "recommendedAmount": null, "contactTime": null, "rinsingInstructions": null, "frequency": null, "warnings": ["External use only", "Avoid eye contact"] },
+      "suitableHairTypes": [{ "ar": "جميع أنواع الشعر", "en": "All Hair Types" }],
+      "safety": { "externalUseOnly": true, "allergyPrecautions": "Avoid direct eye contact.", "pregnancyWarning": null, "storageInstructions": "Store at room temperature." },
+      "verificationStatus": { "name": "VERIFIED_PACKAGING", "brand": "VERIFIED_PACKAGING", "manufacturer": "NOT_AVAILABLE", "sizes": "VERIFIED_PACKAGING", "fullInci": "NOT_AVAILABLE", "usageInstructions": "NOT_AVAILABLE", "price": "NOT_AVAILABLE" },
+      "sourceReferences": ["منتجات الشعر/WhatsApp Image 2026-12-31 at 3.52.58 PM (2).jpeg"]
+    },
+    {
+      "id": "melina-rootiva",
+      "slug": "melina-rootiva",
+      "originalImageFilename": "WhatsApp Image 2026-12-31 at 3.52.58 PM (3).jpeg",
+      "imageReferences": {
+        "mainWebp": "/images/products/melina-rootiva/main.webp",
+        "cardWebp": "/images/products/melina-rootiva/card.webp",
+        "thumbWebp": "/images/products/melina-rootiva/thumb.webp",
+        "fallbackJpg": "/images/products/melina-rootiva/main.jpg",
+        "storagePath": "products/melina-rootiva/main.webp"
+      },
+      "name": { "ar": "روتيفا ميلينا — Rootiva", "en": "Melina Rootiva" },
+      "brand": "Melina Cosmetics",
+      "manufacturer": null,
+      "category": "Scalp Care & Botanical Lotions",
+      "subcategory": "Herbal Hair Lotion",
+      "productType": "single",
+      "sku": null,
+      "barcode": null,
+      "sizes": ["100 ml (3.38 fl oz)"],
+      "price": null,
+      "discount": null,
+      "inventoryQuantity": null,
+      "shortDescription": {
+        "ar": "لوشن عشبي بزيوت الزيتون والأرجان والجوجوبا وإكليل الجبل وأوراق السدر وفيتامين E — 100 مل.",
+        "en": "100% Natural botanical hair lotion with Olive, Argan, Jojoba, Rosemary, Sidr Leaf & Vitamin E — 100 ml."
+      },
+      "detailedDescription": {
+        "ar": "لوشن عشبي طبيعي بحجم 100 مل من Melina Cosmetics يحتوي على أعشاب مرئية وزيوت نباتية وفق الملصق لجميع أنواع الشعر.",
+        "en": "100 ml botanical lotion with visible herbs inside the bottle, featuring Olive, Argan, Jojoba, Vitamin E, Rosemary, and Sidr Leaf."
+      },
+      "features": { "ar": ["100% طبيعي (وفق العبوة)", "لجميع أنواع الشعر", "أعشاب مرئية"], "en": ["100% Natural (per label)", "For all hair types", "Visible botanical herbs"] },
+      "benefits": {
+        "manufacturerStated": { "ar": ["عناية عشبية لجميع أنواع الشعر"], "en": ["Natural botanical care for all hair types"] },
+        "ingredientSupported": { "ar": ["ترطيب وتغذية الشعر بالزيوت النباتية"], "en": ["Botanical oils help nourish and condition hair"] },
+        "unverifiedClaims": ["Hair Growth & Anti-Hair Loss Lotion (printed on bottle; requires clinical substantiation)"]
+      },
+      "ingredients": {
+        "fullInci": null,
+        "keyIngredients": [
+          { "en": "Olive Oil, Argan Oil, Jojoba Oil", "ar": "زيوت الزيتون والأرجان والجوجوبا", "explanationAr": "زيوت طبيعية مرطبة للشعر", "explanationEn": "Natural conditioning oils" },
+          { "en": "Rosemary Oil & Leaf, Sidr Leaf, Vitamin E", "ar": "إكليل الجبل وأوراق السدر وفيتامين E", "explanationAr": "مستخلصات عشبية ومضاد أكسدة", "explanationEn": "Botanical extracts and antioxidant" }
+        ],
+        "source": "Front label packaging inspection (2026-12-31)"
+      },
+      "usageInstructions": { "steps": null, "applicationLocation": null, "recommendedAmount": null, "contactTime": null, "rinsingInstructions": null, "frequency": null, "warnings": ["External use only"] },
+      "suitableHairTypes": [{ "ar": "جميع أنواع الشعر", "en": "All Hair Types" }],
+      "safety": { "externalUseOnly": true, "allergyPrecautions": "Patch test recommended before scalp use.", "pregnancyWarning": null, "storageInstructions": "Store away from direct sunlight." },
+      "verificationStatus": { "name": "VERIFIED_PACKAGING", "brand": "VERIFIED_PACKAGING", "manufacturer": "NOT_AVAILABLE", "sizes": "VERIFIED_PACKAGING", "fullInci": "NOT_AVAILABLE", "usageInstructions": "NOT_AVAILABLE", "price": "NOT_AVAILABLE" },
+      "sourceReferences": ["منتجات الشعر/WhatsApp Image 2026-12-31 at 3.52.58 PM (3).jpeg"]
+    },
+    {
+      "id": "melina-sweety-hair-serum",
+      "slug": "melina-sweety-hair-serum",
+      "originalImageFilename": "WhatsApp Image 2026-12-31 at 3.52.58 PM (4).jpeg",
+      "imageReferences": {
+        "mainWebp": "/images/products/melina-sweety-hair-serum/main.webp",
+        "cardWebp": "/images/products/melina-sweety-hair-serum/card.webp",
+        "thumbWebp": "/images/products/melina-sweety-hair-serum/thumb.webp",
+        "fallbackJpg": "/images/products/melina-sweety-hair-serum/main.jpg",
+        "storagePath": "products/melina-sweety-hair-serum/main.webp"
+      },
+      "name": { "ar": "سويتي سيروم — Sweety Hair Serum", "en": "Melina Sweety Hair Serum" },
+      "brand": "Melina Cosmetics",
+      "manufacturer": null,
+      "category": "Serums & Oils",
+      "subcategory": "Hair Serum",
+      "productType": "single_multi_size",
+      "sku": null,
+      "barcode": null,
+      "sizes": ["100 ml", "70 ml"],
+      "price": null,
+      "discount": null,
+      "inventoryQuantity": null,
+      "shortDescription": {
+        "ar": "سيروم مغذي ومانح للمعان للشعر — 100 مل / 70 مل.",
+        "en": "Nourishing & shine hair serum — 100 ml / 70 ml."
+      },
+      "detailedDescription": {
+        "ar": "سيروم عناية نهائية من Melina Cosmetics بحجمي 100 مل و70 مل للمساعدة في تغذية الشعر ومنحه لمعانًا.",
+        "en": "Finishing hair serum from Melina Cosmetics in 100 ml and 70 ml bottles for nourishment and shine."
+      },
+      "features": { "ar": ["تغذية ولمعان", "متوفر بحجمي 100 مل و70 مل"], "en": ["Nourishing & Shine", "100 ml & 70 ml"] },
+      "benefits": {
+        "manufacturerStated": { "ar": ["تغذية ولمعان للشعر"], "en": ["Nourishing & shine"] },
+        "ingredientSupported": { "ar": [], "en": [] },
+        "unverifiedClaims": []
+      },
+      "ingredients": { "fullInci": null, "keyIngredients": [], "source": "NOT_AVAILABLE on front packaging" },
+      "usageInstructions": { "steps": null, "applicationLocation": null, "recommendedAmount": null, "contactTime": null, "rinsingInstructions": null, "frequency": null, "warnings": ["External use only"] },
+      "suitableHairTypes": [],
+      "safety": { "externalUseOnly": true, "allergyPrecautions": null, "pregnancyWarning": null, "storageInstructions": "Store at room temperature." },
+      "verificationStatus": { "name": "VERIFIED_PACKAGING", "brand": "VERIFIED_PACKAGING", "manufacturer": "NOT_AVAILABLE", "sizes": "VERIFIED_PACKAGING", "fullInci": "NOT_AVAILABLE", "usageInstructions": "NOT_AVAILABLE", "price": "NOT_AVAILABLE" },
+      "sourceReferences": ["منتجات الشعر/WhatsApp Image 2026-12-31 at 3.52.58 PM (4).jpeg"]
+    },
+    {
+      "id": "melina-hair-mist",
+      "slug": "melina-hair-mist",
+      "originalImageFilename": "WhatsApp Image 2026-12-31 at 3.52.58 PM (5).jpeg",
+      "imageReferences": {
+        "mainWebp": "/images/products/melina-hair-mist/main.webp",
+        "cardWebp": "/images/products/melina-hair-mist/card.webp",
+        "thumbWebp": "/images/products/melina-hair-mist/thumb.webp",
+        "fallbackJpg": "/images/products/melina-hair-mist/main.jpg",
+        "storagePath": "products/melina-hair-mist/main.webp"
+      },
+      "name": { "ar": "هير ميست ميلينا — Melina Hair Mist", "en": "Melina Hair Mist" },
+      "brand": "Melina Cosmetics",
+      "manufacturer": null,
+      "category": "Serums & Oils",
+      "subcategory": "Hair Mist",
+      "productType": "single",
+      "sku": null,
+      "barcode": null,
+      "sizes": ["70 ml"],
+      "price": null,
+      "discount": null,
+      "inventoryQuantity": null,
+      "shortDescription": {
+        "ar": "رذاذ خفيف وغير لزج ينعش ويرطب الشعر ويمنحه لمعانًا ونعومة — 70 مل.",
+        "en": "Light, non-sticky hair mist that refreshes, hydrates & adds shine — 70 ml."
+      },
+      "detailedDescription": {
+        "ar": "ميست يومي للشعر بحجم 70 مل من Melina Cosmetics لجميع أنواع الشعر، بقوام خفيف وغير لزج.",
+        "en": "70 ml everyday hair mist by Melina Cosmetics for all hair types with a light, non-sticky feel."
+      },
+      "features": { "ar": ["ينعش ويرطب الشعر", "يمنح لمعانًا ونعومة", "خفيف وغير لزج", "لجميع أنواع الشعر"], "en": ["Refreshes & Hydrates", "Adds Shine & Softness", "Light & Non Sticky", "For All Hair Types"] },
+      "benefits": {
+        "manufacturerStated": { "ar": ["انتعاش وترطيب خفيف ولمعان دون لزوجة"], "en": ["Refreshes, hydrates, adds shine & softness without stickiness"] },
+        "ingredientSupported": { "ar": [], "en": [] },
+        "unverifiedClaims": []
+      },
+      "ingredients": { "fullInci": null, "keyIngredients": [], "source": "NOT_AVAILABLE on front packaging" },
+      "usageInstructions": { "steps": null, "applicationLocation": null, "recommendedAmount": null, "contactTime": null, "rinsingInstructions": null, "frequency": null, "warnings": ["External use only", "Avoid eyes"] },
+      "suitableHairTypes": [{ "ar": "جميع أنواع الشعر", "en": "All Hair Types" }],
+      "safety": { "externalUseOnly": true, "allergyPrecautions": "Avoid spraying near eyes or open flame.", "pregnancyWarning": null, "storageInstructions": "Store in a cool place." },
+      "verificationStatus": { "name": "VERIFIED_PACKAGING", "brand": "VERIFIED_PACKAGING", "manufacturer": "NOT_AVAILABLE", "sizes": "VERIFIED_PACKAGING", "fullInci": "NOT_AVAILABLE", "usageInstructions": "NOT_AVAILABLE", "price": "NOT_AVAILABLE" },
+      "sourceReferences": ["منتجات الشعر/WhatsApp Image 2026-12-31 at 3.52.58 PM (5).jpeg"]
+    },
+    {
+      "id": "melina-glow-max-ampoule",
+      "slug": "melina-glow-max-ampoule",
+      "originalImageFilename": "WhatsApp Image 2026-12-31 at 3.52.58 PM (6).jpeg",
+      "imageReferences": {
+        "mainWebp": "/images/products/melina-glow-max-ampoule/main.webp",
+        "cardWebp": "/images/products/melina-glow-max-ampoule/card.webp",
+        "thumbWebp": "/images/products/melina-glow-max-ampoule/thumb.webp",
+        "fallbackJpg": "/images/products/melina-glow-max-ampoule/main.jpg",
+        "storagePath": "products/melina-glow-max-ampoule/main.webp"
+      },
+      "name": { "ar": "جلو ماكس ميلينا — Glow Max Ampoule", "en": "Melina Glow Max Hair Ampoule" },
+      "brand": "Melina Cosmetics",
+      "manufacturer": null,
+      "category": "Concentrated Hair Ampoules",
+      "subcategory": "Hydration & Shine Ampoule",
+      "productType": "single",
+      "sku": null,
+      "barcode": null,
+      "sizes": ["10 ml (0.34 fl oz)"],
+      "price": null,
+      "discount": null,
+      "inventoryQuantity": null,
+      "shortDescription": {
+        "ar": "أمبولة ترطيب وتغذية مكثفة لنعومة حريرية ولمعان — 10 مل.",
+        "en": "10 ml hair ampoule for intense hydration, silky softness & glossy shine."
+      },
+      "detailedDescription": {
+        "ar": "أمبولة مركزة بحجم 10 مل من Melina Cosmetics لجميع أنواع الشعر لدعم الترطيب والنعومة الحريرية واللمعان.",
+        "en": "10 ml concentrated hair ampoule by Melina Cosmetics for all hair types, targeting hydration, silky softness, and glossy finish."
+      },
+      "features": { "ar": ["ترطيب مكثف", "نعومة حريرية", "لمعان واضح", "لجميع أنواع الشعر"], "en": ["Intense Hydration", "Silky Softness", "Brilliant Shine", "For All Hair Types"] },
+      "benefits": {
+        "manufacturerStated": { "ar": ["ترطيب عميق ولمعان ونعومة حريرية"], "en": ["Deep hydration, vitality, silky softness, and glossy finish"] },
+        "ingredientSupported": { "ar": [], "en": [] },
+        "unverifiedClaims": []
+      },
+      "ingredients": { "fullInci": null, "keyIngredients": [], "source": "NOT_AVAILABLE on front packaging" },
+      "usageInstructions": { "steps": null, "applicationLocation": null, "recommendedAmount": null, "contactTime": null, "rinsingInstructions": null, "frequency": null, "warnings": ["Topical external use only"] },
+      "suitableHairTypes": [{ "ar": "جميع أنواع الشعر", "en": "All Hair Types" }],
+      "safety": { "externalUseOnly": true, "allergyPrecautions": "Not for injection.", "pregnancyWarning": null, "storageInstructions": "Keep out of reach of children." },
+      "verificationStatus": { "name": "VERIFIED_PACKAGING", "brand": "VERIFIED_PACKAGING", "manufacturer": "NOT_AVAILABLE", "sizes": "VERIFIED_PACKAGING", "fullInci": "NOT_AVAILABLE", "usageInstructions": "NOT_AVAILABLE", "price": "NOT_AVAILABLE" },
+      "sourceReferences": ["منتجات الشعر/WhatsApp Image 2026-12-31 at 3.52.58 PM (6).jpeg"]
+    },
+    {
+      "id": "melina-cold-filler-ampoule",
+      "slug": "melina-cold-filler-ampoule",
+      "originalImageFilename": "WhatsApp Image 2026-12-31 at 3.52.58 PM (7).jpeg",
+      "imageReferences": {
+        "mainWebp": "/images/products/melina-cold-filler-ampoule/main.webp",
+        "cardWebp": "/images/products/melina-cold-filler-ampoule/card.webp",
+        "thumbWebp": "/images/products/melina-cold-filler-ampoule/thumb.webp",
+        "fallbackJpg": "/images/products/melina-cold-filler-ampoule/main.jpg",
+        "storagePath": "products/melina-cold-filler-ampoule/main.webp"
+      },
+      "name": { "ar": "كولد فيلر ميلينا — Cold Filler Ampoule", "en": "Melina Cold Filler Hair Ampoule" },
+      "brand": "Melina Cosmetics",
+      "manufacturer": null,
+      "category": "Concentrated Hair Ampoules",
+      "subcategory": "Cold Filler Ampoule",
+      "productType": "single",
+      "sku": null,
+      "barcode": null,
+      "sizes": ["10 ml (0.34 fl oz)"],
+      "price": null,
+      "discount": null,
+      "inventoryQuantity": null,
+      "shortDescription": {
+        "ar": "أمبولة فيلر بارد للترطيب وتحسين ملمس الشعر وسهولة تصفيفه — 10 مل.",
+        "en": "10 ml Cold Filler hair ampoule for hydration, improved texture & shine."
+      },
+      "detailedDescription": {
+        "ar": "أمبولة فيلر بارد 10 مل من Melina Cosmetics لجميع أنواع الشعر لدعم الترطيب وتحسين الملمس واللمعان.",
+        "en": "10 ml Cold Filler ampoule by Melina Cosmetics for all hair types supporting hydration, manageability, and shine."
+      },
+      "features": { "ar": ["ترطيب عميق", "تحسين الملمس والتصفيف", "لمعان وحماية", "لجميع أنواع الشعر"], "en": ["Intense Hydration", "Soft & Smooth", "Brilliant Shine", "For All Hair Types"] },
+      "benefits": {
+        "manufacturerStated": { "ar": ["ترطيب عميق وتحسين ملمس الشعر وحمايته"], "en": ["Deeply moisturizes, improves texture and manageability, shine & protection"] },
+        "ingredientSupported": { "ar": [], "en": [] },
+        "unverifiedClaims": []
+      },
+      "ingredients": { "fullInci": null, "keyIngredients": [], "source": "NOT_AVAILABLE on front packaging" },
+      "usageInstructions": { "steps": null, "applicationLocation": null, "recommendedAmount": null, "contactTime": null, "rinsingInstructions": null, "frequency": null, "warnings": ["Topical external use only"] },
+      "suitableHairTypes": [{ "ar": "جميع أنواع الشعر", "en": "All Hair Types" }],
+      "safety": { "externalUseOnly": true, "allergyPrecautions": "Not for injection.", "pregnancyWarning": null, "storageInstructions": "Keep out of reach of children." },
+      "verificationStatus": { "name": "VERIFIED_PACKAGING", "brand": "VERIFIED_PACKAGING", "manufacturer": "NOT_AVAILABLE", "sizes": "VERIFIED_PACKAGING", "fullInci": "NOT_AVAILABLE", "usageInstructions": "NOT_AVAILABLE", "price": "NOT_AVAILABLE" },
+      "sourceReferences": ["منتجات الشعر/WhatsApp Image 2026-12-31 at 3.52.58 PM (7).jpeg"]
+    },
+    {
+      "id": "melina-lissia-set",
+      "slug": "melina-lissia-set",
+      "originalImageFilename": "WhatsApp Image 2026-12-31 at 3.52.58 PM.jpeg",
+      "imageReferences": {
+        "mainWebp": "/images/products/melina-lissia-set/main.webp",
+        "cardWebp": "/images/products/melina-lissia-set/card.webp",
+        "thumbWebp": "/images/products/melina-lissia-set/thumb.webp",
+        "fallbackJpg": "/images/products/melina-lissia-set/main.jpg",
+        "storagePath": "products/melina-lissia-set/main.webp"
+      },
+      "name": { "ar": "مجموعة ليسيا الكاملة — Lissia Set", "en": "Melina Lissia Complete Set" },
+      "brand": "Melina Cosmetics",
+      "manufacturer": null,
+      "category": "Complete Routine Sets",
+      "subcategory": "4-Piece Professional Set",
+      "productType": "set",
+      "sku": null,
+      "barcode": null,
+      "sizes": ["Shampoo 500 ml", "Conditioner 500 ml", "Serum 100 ml", "Hair Mask (printed 100 ml - verify jar size)"],
+      "price": null,
+      "discount": null,
+      "inventoryQuantity": null,
+      "shortDescription": {
+        "ar": "مجموعة احترافية من 4 قطع خالية من السلفات والبارابين بزيوت الأرجان والأفوكادو والجوجوبا.",
+        "en": "4-piece sulfate-free & paraben-free professional set with Argan, Avocado & Jojoba oils."
+      },
+      "detailedDescription": {
+        "ar": "مجموعة ليسيا من Melina Cosmetics تضم شامبو وبلسم وماسك وسيروم خالية من السلفات والبارابين لجميع أنواع الشعر.",
+        "en": "Melina Lissia 4-piece professional set featuring sulfate-free & paraben-free icons and botanical oils for all hair types."
+      },
+      "features": { "ar": ["خالٍ من السلفات والبارابين", "مستخلصات طبيعية", "لجميع أنواع الشعر"], "en": ["Sulfate Free & Paraben Free", "Natural Extract", "For All Hair Types"] },
+      "benefits": {
+        "manufacturerStated": { "ar": ["تنظيف عميق ومنعش", "ترطيب واستعادة نعومة الشعر"], "en": ["Deep cleanse & refresh", "Hydration and restored hair softness"] },
+        "ingredientSupported": { "ar": ["تغذية بزيوت الأرجان والأفوكادو والجوجوبا"], "en": ["Conditioning via Argan, Avocado, and Jojoba oils"] },
+        "unverifiedClaims": []
+      },
+      "ingredients": {
+        "fullInci": null,
+        "keyIngredients": [
+          { "en": "Argan Oil, Avocado Oil, Jojoba Oil", "ar": "زيوت الأرجان والأفوكادو والجوجوبا", "explanationAr": "زيوت نباتية مرطبة وملمعة", "explanationEn": "Botanical oils for softness and shine" }
+        ],
+        "source": "Front label packaging inspection (2026-12-31)"
+      },
+      "usageInstructions": { "steps": null, "applicationLocation": null, "recommendedAmount": null, "contactTime": null, "rinsingInstructions": null, "frequency": null, "warnings": ["For professionals only (per banner)", "External use only"] },
+      "suitableHairTypes": [{ "ar": "جميع أنواع الشعر", "en": "All Hair Types" }],
+      "safety": { "externalUseOnly": true, "allergyPrecautions": null, "pregnancyWarning": null, "storageInstructions": "Store at room temperature." },
+      "verificationStatus": { "name": "VERIFIED_PACKAGING", "brand": "VERIFIED_PACKAGING", "manufacturer": "NOT_AVAILABLE", "sizes": "UNVERIFIED", "fullInci": "NOT_AVAILABLE", "usageInstructions": "NOT_AVAILABLE", "price": "NOT_AVAILABLE" },
+      "sourceReferences": ["منتجات الشعر/WhatsApp Image 2026-12-31 at 3.52.58 PM.jpeg"]
+    },
+    {
+      "id": "melina-4x1-ampoule",
+      "slug": "melina-4x1-ampoule",
+      "originalImageFilename": "WhatsApp Image 2026-12-31 at 3.52.59 PM (1).jpeg",
+      "imageReferences": {
+        "mainWebp": "/images/products/melina-4x1-ampoule/main.webp",
+        "cardWebp": "/images/products/melina-4x1-ampoule/card.webp",
+        "thumbWebp": "/images/products/melina-4x1-ampoule/thumb.webp",
+        "fallbackJpg": "/images/products/melina-4x1-ampoule/main.jpg",
+        "storagePath": "products/melina-4x1-ampoule/main.webp"
+      },
+      "name": { "ar": "أمبولة ميلينا 4×1 — Melina 4x1", "en": "Melina 4x1 Hair Ampoule" },
+      "brand": "Melina Cosmetics",
+      "manufacturer": null,
+      "category": "Concentrated Hair Ampoules",
+      "subcategory": "Professional Ampoule",
+      "productType": "single",
+      "sku": null,
+      "barcode": null,
+      "sizes": ["10 ml (0.34 fl oz)"],
+      "price": null,
+      "discount": null,
+      "inventoryQuantity": null,
+      "shortDescription": {
+        "ar": "أمبولة عناية احترافية مركزة 4×1 للترطيب واللمعان — 10 مل.",
+        "en": "10 ml professional 4x1 hair ampoule for hydration & shine."
+      },
+      "detailedDescription": {
+        "ar": "أمبولة احترافية بحجم 10 مل من Melina Cosmetics للعناية المركزة بترطيب الشعر ولمعانه.",
+        "en": "10 ml professional hair ampoule by Melina Cosmetics focused on hydration and shine."
+      },
+      "features": { "ar": ["أمبولة احترافية 10 مل", "ترطيب ولمعان"], "en": ["Professional Hair Ampoule 10 ml", "Hydration & Shine"] },
+      "benefits": {
+        "manufacturerStated": { "ar": ["ترطيب ولمعان"], "en": ["Hydration & Shine"] },
+        "ingredientSupported": { "ar": [], "en": [] },
+        "unverifiedClaims": ["Stem Cells & Hair Growth (printed on vial; requires scientific/INCI verification)"]
+      },
+      "ingredients": { "fullInci": null, "keyIngredients": [], "source": "NOT_AVAILABLE on front packaging" },
+      "usageInstructions": { "steps": null, "applicationLocation": null, "recommendedAmount": null, "contactTime": null, "rinsingInstructions": null, "frequency": null, "warnings": ["Topical external use only"] },
+      "suitableHairTypes": [],
+      "safety": { "externalUseOnly": true, "allergyPrecautions": "Not for injection.", "pregnancyWarning": null, "storageInstructions": "Keep out of reach of children." },
+      "verificationStatus": { "name": "VERIFIED_PACKAGING", "brand": "VERIFIED_PACKAGING", "manufacturer": "NOT_AVAILABLE", "sizes": "VERIFIED_PACKAGING", "fullInci": "NOT_AVAILABLE", "usageInstructions": "NOT_AVAILABLE", "price": "NOT_AVAILABLE" },
+      "sourceReferences": ["منتجات الشعر/WhatsApp Image 2026-12-31 at 3.52.59 PM (1).jpeg"]
+    },
+    {
+      "id": "melina-scalp-clear-ampoule",
+      "slug": "melina-scalp-clear-ampoule",
+      "originalImageFilename": "WhatsApp Image 2026-12-31 at 3.52.59 PM.jpeg",
+      "imageReferences": {
+        "mainWebp": "/images/products/melina-scalp-clear-ampoule/main.webp",
+        "cardWebp": "/images/products/melina-scalp-clear-ampoule/card.webp",
+        "thumbWebp": "/images/products/melina-scalp-clear-ampoule/thumb.webp",
+        "fallbackJpg": "/images/products/melina-scalp-clear-ampoule/main.jpg",
+        "storagePath": "products/melina-scalp-clear-ampoule/main.webp"
+      },
+      "name": { "ar": "سكالب كلير ميلينا — Scalp Clear Ampoule", "en": "Melina Scalp Clear Hair Ampoule" },
+      "brand": "Melina Cosmetics",
+      "manufacturer": null,
+      "category": "Scalp Care & Botanical Lotions",
+      "subcategory": "Scalp Purifying Ampoule",
+      "productType": "single",
+      "sku": null,
+      "barcode": null,
+      "sizes": ["10 ml (0.34 fl oz)"],
+      "price": null,
+      "discount": null,
+      "inventoryQuantity": null,
+      "shortDescription": {
+        "ar": "أمبولة لتنقية فروة الرأس وتهدئتها والمساعدة في تقليل الدهون الزائدة — 10 مل.",
+        "en": "10 ml scalp-purifying ampoule to help reduce excess oil and maintain scalp balance."
+      },
+      "detailedDescription": {
+        "ar": "أمبولة بحجم 10 مل من Melina Cosmetics لتنقية فروة الرأس وتقليل تراكم الدهون ومنح إحساس بالانتعاش لجميع أنواع الشعر.",
+        "en": "10 ml ampoule by Melina Cosmetics for scalp purifying, soothing freshness, and scalp balance across all hair types."
+      },
+      "features": { "ar": ["تنقية الفروة", "تهدئة وانتعاش", "توازن فروة الرأس", "لجميع أنواع الشعر"], "en": ["Scalp Purifying", "Soothing & Fresh", "Scalp Balance", "For All Hair Types"] },
+      "benefits": {
+        "manufacturerStated": { "ar": ["تنظيف الفروة وتقليل الدهون الزائدة وتهدئة الفروة"], "en": ["Helps cleanse scalp, remove excess buildup/oil, and soothe scalp"] },
+        "ingredientSupported": { "ar": [], "en": [] },
+        "unverifiedClaims": ["Anti-Dandruff (printed on vial; requires regulatory/INCI substantiation for medical claims)"]
+      },
+      "ingredients": { "fullInci": null, "keyIngredients": [], "source": "NOT_AVAILABLE on front packaging" },
+      "usageInstructions": { "steps": null, "applicationLocation": null, "recommendedAmount": null, "contactTime": null, "rinsingInstructions": null, "frequency": null, "warnings": ["Topical external use only"] },
+      "suitableHairTypes": [{ "ar": "جميع أنواع الشعر", "en": "All Hair Types" }],
+      "safety": { "externalUseOnly": true, "allergyPrecautions": "Discontinue if scalp irritation occurs.", "pregnancyWarning": null, "storageInstructions": "Keep out of reach of children." },
+      "verificationStatus": { "name": "VERIFIED_PACKAGING", "brand": "VERIFIED_PACKAGING", "manufacturer": "NOT_AVAILABLE", "sizes": "VERIFIED_PACKAGING", "fullInci": "NOT_AVAILABLE", "usageInstructions": "NOT_AVAILABLE", "price": "NOT_AVAILABLE" },
+      "sourceReferences": ["منتجات الشعر/WhatsApp Image 2026-12-31 at 3.52.59 PM.jpeg"]
+    }
+  ]
+}

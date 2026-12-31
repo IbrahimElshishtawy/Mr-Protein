@@ -137,7 +137,7 @@ export async function verifyTurnstileToken(params: {
     return { ok: false, code: 'invalid', message: 'فشل التحقق البشري.' };
   }
 
-  if (result.action && result.action !== expectedAction) {
+  if (result.action !== expectedAction) {
     return { ok: false, code: 'invalid', message: 'عدم تطابق إجراء التحقق.' };
   }
 
@@ -145,7 +145,10 @@ export async function verifyTurnstileToken(params: {
     .split(',')
     .map((h) => h.trim())
     .filter(Boolean);
-  if (allowedHostnames.length > 0 && result.hostname && !allowedHostnames.includes(result.hostname)) {
+  if (process.env.VERCEL_ENV === 'production' && allowedHostnames.length === 0) {
+    return { ok: false, code: 'invalid', message: 'إعدادات نطاق التحقق غير مكتملة.' };
+  }
+  if (allowedHostnames.length > 0 && (!result.hostname || !allowedHostnames.includes(result.hostname))) {
     return { ok: false, code: 'invalid', message: 'نطاق التحقق غير مصرح به.' };
   }
 

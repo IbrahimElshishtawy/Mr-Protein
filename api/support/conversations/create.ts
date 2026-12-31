@@ -21,7 +21,12 @@ const createConvSchema = z.object({
     'other',
   ]),
   guestDisplayName: z.string().trim().max(80).optional().or(z.literal('')),
-  guestPhone: z.string().trim().max(25).optional().or(z.literal('')),
+  guestPhone: z
+    .string()
+    .trim()
+    .regex(/^[0-9+\s()-]{7,25}$/, 'Invalid phone format')
+    .optional()
+    .or(z.literal('')),
   productId: z.string().trim().max(120).optional().or(z.literal('')),
   orderReference: z.string().trim().max(50).optional().or(z.literal('')),
   initialMessage: z.string().trim().min(1).max(1000),
@@ -91,7 +96,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       reason: `turnstile_${turnstileResult.code}`,
       endpoint: '/api/support/conversations/create',
     });
-    return res.status(403).json({ error: turnstileResult.message, turnstileCode: turnstileResult.code });
+    return res.status(403).json({ error: turnstileResult.message });
   }
 
   const nowIso = new Date().toISOString();

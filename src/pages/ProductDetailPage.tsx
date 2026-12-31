@@ -99,13 +99,13 @@ export function ProductDetailPage() {
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
         {/* Gallery */}
         <div className="space-y-4 lg:col-span-7">
-          <div className="aspect-[3/4] overflow-hidden border border-brand-border bg-brand-surface">
+          <div className="aspect-[3/4] overflow-hidden border border-brand-border bg-brand-surface p-2">
             <picture>
               {currentImage?.mainWebp && <source srcSet={currentImage.mainWebp} type="image/webp" />}
               <img
                 src={currentImage?.fallbackJpg || currentImage?.mainWebp}
                 alt={currentImage?.alt[lang] || product.name[lang]}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
               />
             </picture>
           </div>
@@ -123,7 +123,7 @@ export function ProductDetailPage() {
                   <img
                     src={imgItem.thumbWebp}
                     alt={imgItem.alt[lang]}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain"
                   />
                 </button>
               ))}

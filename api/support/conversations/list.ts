@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { getAdminDb } from '../../_lib/firebaseAdmin';
-import { verifyAppCheckHeader, verifySupportUser } from '../../_lib/supportAuth';
+import { enforcePersistentRateLimit, verifyAppCheckHeader, verifySupportUser } from '../../_lib/supportAuth';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {
@@ -18,13 +18,27 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const db = getAdminDb();
+
+  if (!authUser.isAdmin) {
+    const rate = await enforcePersistentRateLimit(db, `conv_list:uid:${authUser.uid}`, {
+      maxCount: 60,
+      windowMs: 60 * 1000,
+    });
+    if (!rate.allowed) {
+      return res.status(429).json({ error: 'تم تجاوز الحد المسموح للاستعلام عن المحادثات.' });
+    }
+  }
+
   const limitParam = Math.min(50, Math.max(1, Number(req.query?.limit || 25)));
   const statusParam = typeof req.query?.status === 'string' ? req.query.status : 'all';
+  const unreadOnly = req.query?.unreadOnly === 'true';
 
   try {
     let q = db.collection('supportConversations') as FirebaseFirestore.Query;
     if (!authUser.isAdmin) {
       q = q.where('visitorUid', '==', authUser.uid);
+    } else if (unreadOnly) {
+      q = q.where('unreadForAdmin', '>', 0);
     } else if (statusParam !== 'all') {
       q = q.where('status', '==', statusParam);
     }

@@ -19,7 +19,8 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-brand-border bg-brand-canvas/95 backdrop-blur-md">
+    <>
+      <header className="sticky top-0 z-40 border-b border-brand-border bg-brand-canvas/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between px-4 sm:px-8 lg:h-20 lg:px-12">
         {/* Mobile Menu Trigger */}
         <button
@@ -95,15 +96,16 @@ export function Header() {
           </button>
         </div>
       </div>
+    </header>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer (outside header so backdrop-blur doesn't trap fixed positioning) */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
+        <div className="fixed inset-0 z-[60] flex lg:hidden">
           <div
-            className="fixed inset-0 bg-brand-brown/45 backdrop-blur-xs"
+            className="fixed inset-0 bg-brand-brown/60"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="relative z-10 flex w-72 max-w-[85vw] flex-col bg-brand-canvas p-6 shadow-editorial">
+          <div className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col overflow-y-auto bg-brand-canvas p-6 shadow-editorial">
             <div className="flex items-center justify-between border-b border-brand-border pb-4">
               <span className="font-en-serif text-lg font-semibold tracking-[0.16em] text-brand-brown">
                 MR PROTEIN
@@ -144,6 +146,6 @@ export function Header() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

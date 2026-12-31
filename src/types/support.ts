@@ -59,6 +59,7 @@ export interface SupportSettings {
   welcomeMessage: LocalizedText;
   scheduleText: LocalizedText;
   onlineAdminCount: number;
+  lastOnlineHeartbeatAt?: string;
   updatedAt?: string;
 }
 

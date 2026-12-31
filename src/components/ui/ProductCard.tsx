@@ -29,7 +29,7 @@ export function ProductCard({ product }: { product: Product }) {
     <article className="group flex flex-col border border-brand-border bg-brand-canvas transition-shadow duration-300 hover:shadow-subtle">
       <Link
         to={`/products/${product.slug}`}
-        className="relative aspect-[3/4] overflow-hidden bg-brand-surface"
+        className="relative aspect-[3/4] overflow-hidden bg-brand-surface p-1.5"
       >
         <picture>
           {image?.cardWebp && <source srcSet={image.cardWebp} type="image/webp" />}
@@ -37,7 +37,7 @@ export function ProductCard({ product }: { product: Product }) {
             src={image?.fallbackJpg || image?.cardWebp}
             alt={image?.alt[lang] || product.name[lang]}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 ease-luxury group-hover:scale-[1.03]"
+            className="h-full w-full object-contain transition-transform duration-500 ease-luxury group-hover:scale-[1.03]"
           />
         </picture>
         <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">

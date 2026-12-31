@@ -13,7 +13,11 @@ import {
 const sendMessageSchema = z.object({
   conversationId: z.string().trim().min(1).max(128),
   text: z.string().trim().min(1).max(1000),
-  clientMessageId: z.string().trim().min(4).max(128).optional(),
+  clientMessageId: z
+    .string()
+    .trim()
+    .regex(/^[a-zA-Z0-9_-]{4,64}$/, 'Invalid clientMessageId')
+    .optional(),
   turnstileToken: z.string().trim().max(2048).optional(),
 });
 

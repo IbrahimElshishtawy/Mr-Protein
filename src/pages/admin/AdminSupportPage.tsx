@@ -46,6 +46,16 @@ export function AdminSupportPage() {
   }, []);
 
   useEffect(() => {
+    if (!isOnline) return;
+    const interval = window.setInterval(() => {
+      void setAdminAvailability(true).catch(() => {});
+    }, 120_000);
+    return () => {
+      window.clearInterval(interval);
+    };
+  }, [isOnline]);
+
+  useEffect(() => {
     const unsub = subscribeAdminInbox(
       filter,
       pageLimit,

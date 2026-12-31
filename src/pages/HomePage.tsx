@@ -217,12 +217,12 @@ export function HomePage() {
       {featuredProduct && (
         <section className="bg-brand-surface py-16 lg:py-24">
           <div className="mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-10 px-4 sm:px-8 lg:grid-cols-2 lg:px-12">
-            <MotionReveal className="aspect-[3/4] overflow-hidden border border-brand-border bg-brand-canvas">
+            <MotionReveal className="aspect-[3/4] overflow-hidden border border-brand-border bg-brand-canvas p-2">
               <img
                 src={featuredProduct.images[0]?.mainWebp}
                 alt={featuredProduct.name[lang]}
                 loading="lazy"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
               />
             </MotionReveal>
 
@@ -287,12 +287,12 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div className="aspect-[4/3] overflow-hidden border border-brand-gold/25">
+          <div className="aspect-[4/3] overflow-hidden border border-brand-gold/25 bg-brand-surface/10 p-2">
             <img
               src="/images/products/melina-lissia-set/main.webp"
               alt="MR PROTEIN Editorial"
               loading="lazy"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-contain"
             />
           </div>
         </div>
@@ -328,7 +328,7 @@ export function HomePage() {
                 src={bundle.image}
                 alt={bundle.name[lang]}
                 loading="lazy"
-                className="h-64 w-full object-cover sm:h-auto sm:w-52"
+                className="h-64 w-full bg-brand-surface object-contain p-2 sm:h-auto sm:w-52"
               />
               <div className="flex flex-1 flex-col justify-between gap-4 p-6">
                 <div>

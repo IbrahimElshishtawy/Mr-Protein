@@ -62,11 +62,11 @@ export function OffersBundlesPage() {
               key={bundle.id}
               className="flex flex-col overflow-hidden border border-brand-border bg-brand-surface/50"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-brand-surface">
+              <div className="aspect-[4/3] overflow-hidden bg-brand-surface p-2">
                 <img
                   src={bundle.image}
                   alt={bundle.name[lang]}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-contain"
                 />
               </div>
               <div className="flex flex-1 flex-col justify-between gap-4 p-6">

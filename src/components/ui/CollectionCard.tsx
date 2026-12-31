@@ -12,12 +12,12 @@ export function CollectionCard({ collection }: { collection: Collection }) {
       to={`/collections?collection=${collection.slug}`}
       className="group relative flex flex-col overflow-hidden border border-brand-border bg-brand-surface transition-shadow duration-300 hover:shadow-subtle"
     >
-      <div className="aspect-[3/4] overflow-hidden bg-brand-surface">
+      <div className="aspect-[3/4] overflow-hidden bg-brand-surface p-1.5">
         <img
           src={collection.image}
           alt={collection.name[lang]}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 ease-luxury group-hover:scale-[1.04]"
+          className="h-full w-full object-contain transition-transform duration-500 ease-luxury group-hover:scale-[1.04]"
         />
       </div>
       <div className="flex flex-1 flex-col justify-between gap-2 p-5">

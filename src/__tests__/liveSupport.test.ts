@@ -71,40 +71,49 @@ function createMockFirestore() {
     };
   };
 
+  let txQueue = Promise.resolve();
+
   return {
     collection: (name: string) => makeCollectionRef(name),
-    runTransaction: async <T,>(fn: (tx: unknown) => Promise<T>): Promise<T> => {
-      const staged: Array<() => void> = [];
-      const tx = {
-        get: async (ref: { path: string; id: string }) => {
-          const parts = ref.path.split('/');
-          const id = parts.pop()!;
-          const colPath = parts.join('/');
-          const data = getCol(colPath).get(id);
-          return { id, exists: Boolean(data), data: () => (data ? { ...data } : undefined) };
-        },
-        set: (ref: { path: string }, data: Record<string, unknown>, opts?: { merge?: boolean }) => {
-          staged.push(() => {
+    runTransaction: <T,>(fn: (tx: unknown) => Promise<T>): Promise<T> => {
+      const run = txQueue.then(async () => {
+        const staged: Array<() => void> = [];
+        const tx = {
+          get: async (ref: { path: string; id: string }) => {
             const parts = ref.path.split('/');
             const id = parts.pop()!;
             const colPath = parts.join('/');
-            const prev = opts?.merge ? getCol(colPath).get(id) || {} : {};
-            getCol(colPath).set(id, { ...prev, ...data });
-          });
-        },
-        update: (ref: { path: string }, data: Record<string, unknown>) => {
-          staged.push(() => {
-            const parts = ref.path.split('/');
-            const id = parts.pop()!;
-            const colPath = parts.join('/');
-            const prev = getCol(colPath).get(id) || {};
-            getCol(colPath).set(id, { ...prev, ...data });
-          });
-        },
-      };
-      const out = await fn(tx);
-      for (const apply of staged) apply();
-      return out;
+            const data = getCol(colPath).get(id);
+            return { id, exists: Boolean(data), data: () => (data ? { ...data } : undefined) };
+          },
+          set: (ref: { path: string }, data: Record<string, unknown>, opts?: { merge?: boolean }) => {
+            staged.push(() => {
+              const parts = ref.path.split('/');
+              const id = parts.pop()!;
+              const colPath = parts.join('/');
+              const prev = opts?.merge ? getCol(colPath).get(id) || {} : {};
+              getCol(colPath).set(id, { ...prev, ...data });
+            });
+          },
+          update: (ref: { path: string }, data: Record<string, unknown>) => {
+            staged.push(() => {
+              const parts = ref.path.split('/');
+              const id = parts.pop()!;
+              const colPath = parts.join('/');
+              const prev = getCol(colPath).get(id) || {};
+              getCol(colPath).set(id, { ...prev, ...data });
+            });
+          },
+        };
+        const out = await fn(tx);
+        for (const apply of staged) apply();
+        return out;
+      });
+      txQueue = run.then(
+        () => undefined,
+        () => undefined
+      );
+      return run;
     },
     _dump: (colPath: string) => Array.from(getCol(colPath).values()),
   };
@@ -145,6 +154,7 @@ describe('Live Support & Human Verification Security Suite', () => {
   let db: ReturnType<typeof createMockFirestore>;
 
   beforeEach(() => {
+    delete process.env.TURNSTILE_HOSTNAMES;
     db = createMockFirestore();
     setAdminDbForTests(db as unknown as Parameters<typeof setAdminDbForTests>[0]);
     setAppCheckVerifierForTests(async (t) => t === 'valid-appcheck');
@@ -377,5 +387,73 @@ describe('Live Support & Human Verification Security Suite', () => {
       blockedCreateRes
     );
     expect(blockedCreateRes.statusCode).toBe(403);
+  });
+
+  it('rejects Turnstile wrong hostname, wrong action, network error, and concurrent token reuse', async () => {
+    process.env.TURNSTILE_HOSTNAMES = 'mr-protein.vercel.app';
+    setTurnstileVerifierForTests(async (token) => {
+      if (token === 'wrong-host') {
+        return { success: true, action: 'support_start', hostname: 'evil.com', challenge_ts: new Date().toISOString() };
+      }
+      if (token === 'wrong-action') {
+        return { success: true, action: 'other_action', hostname: 'mr-protein.vercel.app', challenge_ts: new Date().toISOString() };
+      }
+      if (token === 'net-fail') {
+        throw new Error('Network timeout');
+      }
+      return { success: true, action: 'support_start', hostname: 'mr-protein.vercel.app', challenge_ts: new Date().toISOString() };
+    });
+
+    for (const token of ['wrong-host', 'wrong-action', 'net-fail']) {
+      const res = mockRes();
+      await createConvHandler(
+        mockReq('POST', { turnstileToken: token, category: 'other', initialMessage: 'Test' }, guest1Headers),
+        res
+      );
+      expect(res.statusCode).toBe(403);
+    }
+
+    // Concurrent token reuse: only 1 of 2 simultaneous calls may succeed
+    const [r1, r2] = await Promise.all([
+      (async () => {
+        const res = mockRes();
+        await createConvHandler(
+          mockReq('POST', { turnstileToken: 'race-ts-1', category: 'other', initialMessage: 'Race 1' }, guest1Headers),
+          res
+        );
+        return res.statusCode;
+      })(),
+      (async () => {
+        const res = mockRes();
+        await createConvHandler(
+          mockReq('POST', { turnstileToken: 'race-ts-1', category: 'other', initialMessage: 'Race 2' }, guest1Headers),
+          res
+        );
+        return res.statusCode;
+      })(),
+    ]);
+    expect([r1, r2].sort()).toEqual([201, 403]);
+    delete process.env.TURNSTILE_HOSTNAMES;
+  });
+
+  it('rejects path-traversal clientMessageId and sets availability heartbeat', async () => {
+    const createRes = mockRes();
+    await createConvHandler(
+      mockReq('POST', { turnstileToken: 'valid-ts-1', category: 'other', initialMessage: 'Hello' }, guest1Headers),
+      createRes
+    );
+    const convId = (createRes.body.conversation as { id: string }).id;
+
+    const badIdRes = mockRes();
+    await sendMsgHandler(
+      mockReq('POST', { conversationId: convId, text: 'Hi', clientMessageId: '../bad' }, guest1Headers),
+      badIdRes
+    );
+    expect(badIdRes.statusCode).toBe(400);
+
+    const availRes = mockRes();
+    await availabilityHandler(mockReq('POST', { isOnline: true }, adminHeaders), availRes);
+    expect(availRes.statusCode).toBe(200);
+    expect(typeof availRes.body.lastOnlineHeartbeatAt).toBe('string');
   });
 });
