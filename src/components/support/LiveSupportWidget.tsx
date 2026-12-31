@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { MessageSquareText, Minimize2, Send, ShieldCheck, X } from 'lucide-react';
+import { MessageCircle, MessageSquareText, Minimize2, Send, ShieldCheck, X } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useSiteSettings } from '@/contexts/SiteSettingsContext';
 import { ensureAnonymousUser, isFirebaseConfigured } from '@/lib/firebase';
+import { buildGeneralConsultationMessage, buildWhatsAppUrl } from '@/services/whatsappService';
 import {
   createSupportConversation,
   DEFAULT_SUPPORT_SETTINGS,
@@ -27,7 +29,9 @@ const CATEGORIES: Array<{ value: SupportCategory; ar: string; en: string }> = [
 
 export function LiveSupportWidget() {
   const { lang } = useLanguage();
+  const { settings: siteSettings } = useSiteSettings();
   const [isOpen, setIsOpen] = useState(false);
+  const [anonDisabled, setAnonDisabled] = useState(false);
   const [visitorUid, setVisitorUid] = useState<string | null>(null);
   const [settings, setSettings] = useState<SupportSettings>(DEFAULT_SUPPORT_SETTINGS);
   const [conversation, setConversation] = useState<SupportConversation | null>(null);
@@ -76,7 +80,18 @@ export function LiveSupportWidget() {
         );
       })
       .catch((err) => {
-        if (active) setError(err instanceof Error ? err.message : 'تعذر بدء جلسة الدعم.');
+        if (!active) return;
+        const msg = err instanceof Error ? err.message : '';
+        if (msg.includes('admin-restricted-operation')) {
+          setAnonDisabled(true);
+          setError(
+            lang === 'ar'
+              ? 'الدردشة الفورية قيد التفعيل حاليًا. يمكنكِ التواصل معنا مباشرة عبر WhatsApp Business.'
+              : 'Live chat is being activated. Please contact us directly via WhatsApp Business.'
+          );
+        } else {
+          setError(msg || 'تعذر بدء جلسة الدعم.');
+        }
       });
 
     return () => {
@@ -265,8 +280,22 @@ export function LiveSupportWidget() {
               </div>
 
               {error && (
-                <div className="border border-brand-error bg-brand-error/10 p-2 text-brand-error">
-                  {error}
+                <div className="space-y-2 border border-brand-error bg-brand-error/10 p-2.5 text-brand-error">
+                  <p>{error}</p>
+                  {(anonDisabled || !import.meta.env.VITE_TURNSTILE_SITE_KEY) && (
+                    <a
+                      href={buildWhatsAppUrl(
+                        siteSettings.whatsappNumber,
+                        buildGeneralConsultationMessage(lang)
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-[2px] border border-brand-gold-accessible bg-brand-canvas px-3 py-2 text-xs font-medium text-brand-brown hover:bg-brand-surface"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      {lang === 'ar' ? 'تواصلي عبر WhatsApp Business' : 'Chat on WhatsApp Business'}
+                    </a>
+                  )}
                 </div>
               )}
 
