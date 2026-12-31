@@ -3,12 +3,20 @@ import { z } from 'zod';
 import {
   checkRateLimit,
   getAdminDb,
+  getClientIp,
+  hasMinimumDigits,
   normalizePhoneServer,
+  timingSafeEqualStrings,
 } from '../_lib/firebaseAdmin';
 
 const trackSchema = z.object({
   orderRef: z.string().trim().toUpperCase().regex(/^MRP-\d{8}-\d{4}$/),
-  phone: z.string().trim().min(8).max(20),
+  phone: z
+    .string()
+    .trim()
+    .min(8)
+    .max(20)
+    .refine((v) => hasMinimumDigits(v, 8), 'Invalid phone digits'),
 });
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -16,8 +24,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: 'Method Not Allowed' });
   }
 
-  const clientIp =
-    (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() || 'unknown';
+  const clientIp = getClientIp(req);
   if (!checkRateLimit(`track:${clientIp}`, 15, 60_000)) {
     return res.status(429).json({ error: 'محاولات كثيرة. يرجى الانتظار دقيقة.' });
   }
@@ -46,11 +53,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const storedPhone = normalizePhoneServer(String(data.customer?.phone || ''));
     const storedWa = normalizePhoneServer(String(data.customer?.whatsappPhone || ''));
 
-    if (normalized !== storedPhone && normalized !== storedWa) {
+    const matchesPrimary = storedPhone.length > 0 && timingSafeEqualStrings(normalized, storedPhone);
+    const matchesWa = storedWa.length > 0 && timingSafeEqualStrings(normalized, storedWa);
+
+    if (!matchesPrimary && !matchesWa) {
       return res.status(404).json({ error: 'لم يتم العثور على طلب مطابق لهذه البيانات.' });
     }
 
-    // Return safe public tracking view without exposing full private address or admin notes
+    // Return safe public tracking view without exposing PII (customerName, phone, fullAddress) or adminNotes
     return res.status(200).json({
       order: {
         orderRef: data.orderRef,

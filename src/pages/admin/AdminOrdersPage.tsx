@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, Search } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { adminFetchAll, adminFetchOrderHistory, adminUpdateOrderStatus } from '@/services/adminService';
 import { buildWhatsAppUrl } from '@/services/whatsappService';
@@ -20,6 +20,7 @@ export function AdminOrdersPage() {
   const { getIdToken } = useAuth();
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [filter, setFilter] = useState<string>('all');
+  const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<OrderRecord | null>(null);
   const [history, setHistory] = useState<OrderStatusHistoryEntry[]>([]);
   const [adminNotes, setAdminNotes] = useState('');
@@ -66,22 +67,40 @@ export function AdminOrdersPage() {
     }
   };
 
-  const visibleOrders = filter === 'all' ? orders : orders.filter((o) => o.status === filter);
+  const q = search.trim().toLowerCase();
+  const visibleOrders = orders.filter((o) => {
+    if (filter !== 'all' && o.status !== filter) return false;
+    if (!q) return true;
+    const hay = `${o.orderRef} ${o.customer.customerName} ${o.customer.phone} ${o.customer.city}`.toLowerCase();
+    return hay.includes(q);
+  });
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-2xl font-semibold text-brand-brown">إدارة الطلبات</h1>
-        <select
-          value={filter}
-          onChange={(e) => setFilter(e.target.value)}
-          className="h-10 border border-brand-border bg-brand-canvas px-3 text-sm"
-        >
-          <option value="all">جميع الحالات</option>
-          {STATUSES.map((s) => (
-            <option key={s} value={s}>{s}</option>
-          ))}
-        </select>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="relative">
+            <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-taupe" />
+            <input
+              type="search"
+              placeholder="بحث بالمرجع أو الاسم أو الهاتف..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="h-10 w-64 border border-brand-border bg-brand-canvas pe-3 ps-9 text-xs"
+            />
+          </div>
+          <select
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+            className="h-10 border border-brand-border bg-brand-canvas px-3 text-sm"
+          >
+            <option value="all">جميع الحالات</option>
+            {STATUSES.map((s) => (
+              <option key={s} value={s}>{s}</option>
+            ))}
+          </select>
+        </div>
       </div>
 
       {feedback && <p className="text-xs text-brand-gold-accessible">{feedback}</p>}

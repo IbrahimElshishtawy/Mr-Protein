@@ -736,7 +736,7 @@ export const INITIAL_ARTICLES: Article[] = [
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   brandName: 'MR PROTEIN',
-  whatsappNumber: import.meta.env.VITE_DEFAULT_WHATSAPP_NUMBER || '',
+  whatsappNumber: import.meta.env.VITE_DEFAULT_WHATSAPP_NUMBER || '201011903433',
   whatsappBusinessHours: {
     ar: 'يوميًا من 10:00 صباحًا حتى 10:00 مساءً',
     en: 'Daily from 10:00 AM to 10:00 PM',

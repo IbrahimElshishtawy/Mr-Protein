@@ -36,45 +36,48 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const db = getAdminDb();
     const { orderId, status, adminNotes, publicNote } = parsed.data;
     const orderRef = db.collection('orders').doc(orderId);
-    const snap = await orderRef.get();
 
-    if (!snap.exists) {
+    const updatedOrder = await db.runTransaction(async (tx) => {
+      const snap = await tx.get(orderRef);
+      if (!snap.exists) {
+        return null;
+      }
+
+      const prevData = snap.data()!;
+      const nowIso = new Date().toISOString();
+
+      const updatedPayload = {
+        status,
+        ...(adminNotes !== undefined ? { adminNotes } : {}),
+        ...(publicNote !== undefined ? { publicNote } : {}),
+        updatedAt: nowIso,
+      };
+
+      tx.update(orderRef, updatedPayload);
+
+      const historyRef = db.collection('orderStatusHistory').doc();
+      tx.set(historyRef, {
+        id: historyRef.id,
+        orderId,
+        orderRef: prevData.orderRef,
+        fromStatus: prevData.status,
+        toStatus: status,
+        note: adminNotes || `Status updated to ${status}`,
+        changedBy: adminToken.email || adminToken.uid,
+        changedAt: nowIso,
+      });
+
+      return {
+        ...prevData,
+        ...updatedPayload,
+      };
+    });
+
+    if (!updatedOrder) {
       return res.status(404).json({ error: 'الطلب غير موجود.' });
     }
 
-    const prevData = snap.data()!;
-    const nowIso = new Date().toISOString();
-
-    const updatedPayload = {
-      status,
-      ...(adminNotes !== undefined ? { adminNotes } : {}),
-      ...(publicNote !== undefined ? { publicNote } : {}),
-      updatedAt: nowIso,
-    };
-
-    const batch = db.batch();
-    batch.update(orderRef, updatedPayload);
-
-    const historyRef = db.collection('orderStatusHistory').doc();
-    batch.set(historyRef, {
-      id: historyRef.id,
-      orderId,
-      orderRef: prevData.orderRef,
-      fromStatus: prevData.status,
-      toStatus: status,
-      note: adminNotes || `Status updated to ${status}`,
-      changedBy: adminToken.email || adminToken.uid,
-      changedAt: nowIso,
-    });
-
-    await batch.commit();
-
-    return res.status(200).json({
-      order: {
-        ...prevData,
-        ...updatedPayload,
-      },
-    });
+    return res.status(200).json({ order: updatedOrder });
   } catch (err) {
     console.error('update status error:', err);
     return res.status(500).json({ error: 'تعذر تحديث حالة الطلب.' });

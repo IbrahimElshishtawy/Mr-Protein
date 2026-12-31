@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal } from 'lucide-react';
+import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { fetchCategories, fetchCollections, fetchProducts } from '@/services/catalogService';
 import type { Category, Collection, Product } from '@/types';
@@ -28,6 +28,11 @@ export function CollectionsPage() {
   const [sortBy, setSortBy] = useState<'default' | 'price_asc' | 'price_desc' | 'name'>('default');
 
   useEffect(() => {
+    setSelectedCategory(searchParams.get('category') || 'all');
+    setSelectedCollection(searchParams.get('collection') || 'all');
+  }, [searchParams]);
+
+  useEffect(() => {
     void Promise.all([fetchProducts(), fetchCategories(), fetchCollections()]).then(
       ([p, cat, col]) => {
         setProducts(p);
@@ -43,12 +48,24 @@ export function CollectionsPage() {
     [products]
   );
 
+  const activeCollectionObj = useMemo(
+    () =>
+      selectedCollection === 'all'
+        ? null
+        : collections.find(
+            (c) => c.slug === selectedCollection || c.id === selectedCollection
+          ) ?? null,
+    [collections, selectedCollection]
+  );
+
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = products.filter((p) => {
       if (selectedCategory !== 'all' && p.categoryId !== selectedCategory) return false;
       if (selectedCollection !== 'all') {
-        const col = collections.find((c) => c.slug === selectedCollection || c.id === selectedCollection);
+        const col = collections.find(
+          (c) => c.slug === selectedCollection || c.id === selectedCollection
+        );
         if (col && !p.collectionIds.includes(col.id)) return false;
       }
       if (selectedBrand !== 'all' && p.packagingBrand !== selectedBrand) return false;
@@ -80,6 +97,13 @@ export function CollectionsPage() {
     setSearchParams({});
   };
 
+  const clearCollectionFilter = () => {
+    const next = new URLSearchParams(searchParams);
+    next.delete('collection');
+    setSearchParams(next);
+    setSelectedCollection('all');
+  };
+
   return (
     <div className="mx-auto max-w-[1360px] px-4 py-12 sm:px-8 lg:px-12">
       <header className="mb-10 border-b border-brand-border pb-8">
@@ -87,13 +111,25 @@ export function CollectionsPage() {
           {lang === 'ar' ? 'الكتالوج الكامل' : 'COMPLETE CATALOG'}
         </p>
         <h1 className="font-editorial mt-2 text-3xl font-semibold text-brand-brown sm:text-4xl">
-          {t.nav.collections}
+          {activeCollectionObj ? activeCollectionObj.name[lang] : t.nav.collections}
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-brand-taupe">
-          {lang === 'ar'
-            ? 'تصفحي جميع منتجات العناية بالشعر حسب الفئة أو العلامة أو المجموعة.'
-            : 'Browse all haircare products by category, packaging brand, or collection.'}
+          {activeCollectionObj
+            ? activeCollectionObj.description[lang]
+            : lang === 'ar'
+              ? 'تصفحي جميع منتجات العناية بالشعر حسب الفئة أو العلامة أو المجموعة.'
+              : 'Browse all haircare products by category, packaging brand, or collection.'}
         </p>
+        {activeCollectionObj && (
+          <button
+            type="button"
+            onClick={clearCollectionFilter}
+            className="mt-3 inline-flex items-center gap-1.5 border border-brand-border bg-brand-surface px-3 py-1.5 text-xs text-brand-brown hover:border-brand-gold-accessible"
+          >
+            <X className="h-3.5 w-3.5" />
+            {lang === 'ar' ? 'إلغاء فلتر المجموعة' : 'Clear Collection Filter'}
+          </button>
+        )}
       </header>
 
       {/* Search & Filters */}

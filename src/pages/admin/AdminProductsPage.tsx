@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
+import { INITIAL_CATEGORIES } from '@/data/catalogDraft';
 import { adminDeleteDoc, adminFetchAll, adminSaveDoc, adminUploadImage } from '@/services/adminService';
 import type { AvailabilityStatus, Product } from '@/types';
 import { Button } from '@/components/ui/Button';
@@ -19,15 +20,30 @@ export function AdminProductsPage() {
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!editing?.id || !editing.name?.ar) return;
+    if (!editing?.id || !editing.name?.ar || !editing.slug) return;
+    const missingFields: string[] = [];
+    if (editing.price == null) missingFields.push('price');
+    if (!editing.availability || editing.availability === 'unknown') missingFields.push('availability');
+    if (!editing.ingredients?.fullInci) missingFields.push('fullInci');
+    if (!editing.usageInstructions?.ar?.length) missingFields.push('usageInstructions');
+
     try {
-      await adminSaveDoc('products', editing.id, editing as Record<string, unknown>);
+      await adminSaveDoc('products', editing.id, {
+        ...editing,
+        missingFields,
+      } as Record<string, unknown>);
       setStatusMsg('تم حفظ المنتج بنجاح.');
       setEditing(null);
       load();
     } catch (err) {
       setStatusMsg(err instanceof Error ? err.message : 'تعذر الحفظ');
     }
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!window.confirm('هل أنت متأكد من حذف هذا المنتج نهائيًا؟')) return;
+    await adminDeleteDoc('products', id);
+    load();
   };
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -44,7 +60,7 @@ export function AdminProductsPage() {
         alt: editing.name || { ar: '', en: '' },
       };
       setEditing({ ...editing, images: [newImg, ...(editing.images || [])] });
-      setStatusMsg('تم رفع الصورة.');
+      setStatusMsg('تم رفع الصورة بنجاح.');
     } catch (err) {
       setStatusMsg(err instanceof Error ? err.message : 'فشل رفع الصورة');
     }
@@ -68,15 +84,19 @@ export function AdminProductsPage() {
               categoryId: 'protein-smoothing',
               collectionIds: [],
               price: null,
+              compareAtPrice: null,
               currency: 'EGP',
               availability: 'unknown',
+              sizeText: '',
               images: [],
               benefits: { ar: [], en: [] },
-              ingredients: { verified: false, keyIngredients: [] },
+              ingredients: { verified: false, keyIngredients: [], fullInci: '' },
               usageInstructions: { ar: [], en: [] },
               hairTypes: [],
+              isBestSeller: false,
+              isFeatured: false,
               published: true,
-              missingFields: [],
+              missingFields: ['price', 'availability'],
             })
           }
         >
@@ -91,7 +111,8 @@ export function AdminProductsPage() {
         <form onSubmit={handleSave} className="space-y-4 border border-brand-border bg-brand-surface p-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <input
-              placeholder="الاسم بالعربية"
+              placeholder="الاسم بالعربية *"
+              required
               value={editing.name?.ar || ''}
               onChange={(e) => setEditing({ ...editing, name: { ar: e.target.value, en: editing.name?.en || '' } })}
               className="h-10 border border-brand-border bg-brand-canvas px-3 text-sm"
@@ -103,25 +124,63 @@ export function AdminProductsPage() {
               className="h-10 border border-brand-border bg-brand-canvas px-3 text-sm"
             />
             <input
-              placeholder="SKU"
+              placeholder="Slug *"
+              required
+              value={editing.slug || ''}
+              onChange={(e) => setEditing({ ...editing, slug: e.target.value })}
+              className="h-10 border border-brand-border bg-brand-canvas px-3 font-mono text-xs"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
+            <input
+              placeholder="SKU *"
+              required
               value={editing.sku || ''}
               onChange={(e) => setEditing({ ...editing, sku: e.target.value })}
+              className="h-10 border border-brand-border bg-brand-canvas px-3 text-sm"
+            />
+            <input
+              placeholder="العلامة على العبوة *"
+              required
+              value={editing.packagingBrand || ''}
+              onChange={(e) => setEditing({ ...editing, packagingBrand: e.target.value })}
+              className="h-10 border border-brand-border bg-brand-canvas px-3 text-sm"
+            />
+            <select
+              value={editing.categoryId || 'protein-smoothing'}
+              onChange={(e) => setEditing({ ...editing, categoryId: e.target.value })}
+              className="h-10 border border-brand-border bg-brand-canvas px-3 text-sm"
+            >
+              {INITIAL_CATEGORIES.map((c) => (
+                <option key={c.id} value={c.id}>{c.name.ar}</option>
+              ))}
+            </select>
+            <input
+              placeholder="الحجم (مثال: 1000 ml)"
+              value={editing.sizeText || ''}
+              onChange={(e) => setEditing({ ...editing, sizeText: e.target.value })}
               className="h-10 border border-brand-border bg-brand-canvas px-3 text-sm"
             />
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
             <input
-              placeholder="العلامة على العبوة"
-              value={editing.packagingBrand || ''}
-              onChange={(e) => setEditing({ ...editing, packagingBrand: e.target.value })}
+              type="number"
+              min="0"
+              placeholder="السعر (اتركه فارغًا إن لم يُحدد)"
+              value={editing.price ?? ''}
+              onChange={(e) => setEditing({ ...editing, price: e.target.value === '' ? null : Number(e.target.value) })}
               className="h-10 border border-brand-border bg-brand-canvas px-3 text-sm"
             />
             <input
               type="number"
-              placeholder="السعر (اتركه فارغًا إن لم يُحدد)"
-              value={editing.price ?? ''}
-              onChange={(e) => setEditing({ ...editing, price: e.target.value === '' ? null : Number(e.target.value) })}
+              min="0"
+              placeholder="السعر قبل الخصم (اختياري)"
+              value={editing.compareAtPrice ?? ''}
+              onChange={(e) =>
+                setEditing({ ...editing, compareAtPrice: e.target.value === '' ? null : Number(e.target.value) })
+              }
               className="h-10 border border-brand-border bg-brand-canvas px-3 text-sm"
             />
             <select
@@ -135,7 +194,78 @@ export function AdminProductsPage() {
               <option value="pre_order">طلب مسبق</option>
               <option value="unknown">غير محدد</option>
             </select>
-            <input type="file" accept="image/*" onChange={handleImageUpload} className="text-xs" />
+            <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleImageUpload} className="text-xs" />
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <textarea
+              rows={2}
+              placeholder="وصف مختصر (عربي)"
+              value={editing.shortDescription?.ar || ''}
+              onChange={(e) =>
+                setEditing({
+                  ...editing,
+                  shortDescription: { ar: e.target.value, en: editing.shortDescription?.en || '' },
+                })
+              }
+              className="border border-brand-border bg-brand-canvas p-2.5 text-sm"
+            />
+            <textarea
+              rows={2}
+              placeholder="Short Description (English)"
+              value={editing.shortDescription?.en || ''}
+              onChange={(e) =>
+                setEditing({
+                  ...editing,
+                  shortDescription: { ar: editing.shortDescription?.ar || '', en: e.target.value },
+                })
+              }
+              className="border border-brand-border bg-brand-canvas p-2.5 text-sm"
+            />
+          </div>
+
+          <textarea
+            rows={2}
+            placeholder="قائمة المكونات الكاملة (Full INCI — عند التحقق فقط)"
+            value={editing.ingredients?.fullInci || ''}
+            onChange={(e) =>
+              setEditing({
+                ...editing,
+                ingredients: {
+                  verified: Boolean(e.target.value.trim()),
+                  keyIngredients: editing.ingredients?.keyIngredients || [],
+                  fullInci: e.target.value,
+                },
+              })
+            }
+            className="w-full border border-brand-border bg-brand-canvas p-2.5 text-xs"
+          />
+
+          <div className="flex flex-wrap gap-6 text-xs">
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={editing.published ?? true}
+                onChange={(e) => setEditing({ ...editing, published: e.target.checked })}
+              />
+              <span>منشور للعامة</span>
+            </label>
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={editing.isBestSeller ?? false}
+                onChange={(e) => setEditing({ ...editing, isBestSeller: e.target.checked })}
+              />
+              <span>الأكثر مبيعًا</span>
+            </label>
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={editing.isFeatured ?? false}
+                onChange={(e) => setEditing({ ...editing, isFeatured: e.target.checked })}
+              />
+              <span>منتج مميز</span>
+            </label>
           </div>
 
           <div className="flex gap-3">
@@ -153,6 +283,7 @@ export function AdminProductsPage() {
               <th className="p-3 text-start">SKU</th>
               <th className="p-3 text-start">السعر</th>
               <th className="p-3 text-start">التوفر</th>
+              <th className="p-3 text-start">الحالة</th>
               <th className="p-3 text-start">إجراءات</th>
             </tr>
           </thead>
@@ -163,7 +294,8 @@ export function AdminProductsPage() {
                 <td className="p-3 font-mono text-xs">{p.sku}</td>
                 <td className="p-3">{p.price ?? 'غير محدد'}</td>
                 <td className="p-3 text-xs">{p.availability}</td>
-                <td className="flex items-center gap-2 p-3">
+                <td className="p-3 text-xs">{p.published ? 'منشور' : 'مخفي'}</td>
+                <td className="flex items-center gap-3 p-3">
                   <button
                     type="button"
                     onClick={() => setEditing(p)}
@@ -173,7 +305,7 @@ export function AdminProductsPage() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => void adminDeleteDoc('products', p.id).then(load)}
+                    onClick={() => void handleDelete(p.id)}
                     className="text-brand-error"
                     aria-label="Delete"
                   >

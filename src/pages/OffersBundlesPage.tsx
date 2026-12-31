@@ -4,7 +4,7 @@ import { MessageCircle } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useSiteSettings } from '@/contexts/SiteSettingsContext';
 import { fetchActivePromotions, fetchBundles } from '@/services/catalogService';
-import { buildGeneralConsultationMessage, buildWhatsAppUrl } from '@/services/whatsappService';
+import { buildWhatsAppUrl } from '@/services/whatsappService';
 import type { Bundle, Promotion } from '@/types';
 import { AvailabilityBadge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -50,54 +50,61 @@ export function OffersBundlesPage() {
       )}
 
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-        {bundles.map((bundle) => (
-          <article
-            key={bundle.id}
-            className="flex flex-col overflow-hidden border border-brand-border bg-brand-surface/50"
-          >
-            <div className="aspect-[4/3] overflow-hidden bg-brand-surface">
-              <img
-                src={bundle.image}
-                alt={bundle.name[lang]}
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <div className="flex flex-1 flex-col justify-between gap-4 p-6">
-              <div className="space-y-2">
-                <AvailabilityBadge status={bundle.availability} />
-                <h2 className="text-xl font-semibold text-brand-brown">{bundle.name[lang]}</h2>
-                <p className="text-sm text-brand-taupe">{bundle.description[lang]}</p>
+        {bundles.map((bundle) => {
+          const primaryProductId = bundle.productIds[0];
+          const bundleInquiry =
+            lang === 'ar'
+              ? `مرحبًا فريق MR PROTEIN، أرغب في الاستفسار عن الباقة: ${bundle.name.ar}`
+              : `Hello MR PROTEIN team, I would like to inquire about bundle: ${bundle.name.en}`;
+
+          return (
+            <article
+              key={bundle.id}
+              className="flex flex-col overflow-hidden border border-brand-border bg-brand-surface/50"
+            >
+              <div className="aspect-[4/3] overflow-hidden bg-brand-surface">
+                <img
+                  src={bundle.image}
+                  alt={bundle.name[lang]}
+                  className="h-full w-full object-cover"
+                />
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-border pt-4">
-                <span className="text-sm font-semibold text-brand-brown">
-                  {bundle.price !== null
-                    ? `${bundle.price} ${bundle.currency}`
-                    : t.common.priceMissing}
-                </span>
-                <div className="flex gap-2">
-                  <Link to={`/products/${bundle.productIds[0] || ''}`}>
-                    <Button variant="secondary" className="text-xs">
-                      {t.common.viewDetails}
-                    </Button>
-                  </Link>
-                  <a
-                    href={buildWhatsAppUrl(
-                      settings.whatsappNumber,
-                      buildGeneralConsultationMessage(lang)
+              <div className="flex flex-1 flex-col justify-between gap-4 p-6">
+                <div className="space-y-2">
+                  <AvailabilityBadge status={bundle.availability} />
+                  <h2 className="text-xl font-semibold text-brand-brown">{bundle.name[lang]}</h2>
+                  <p className="text-sm text-brand-taupe">{bundle.description[lang]}</p>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-border pt-4">
+                  <span className="text-sm font-semibold text-brand-brown">
+                    {bundle.price !== null
+                      ? `${bundle.price} ${bundle.currency}`
+                      : t.common.priceMissing}
+                  </span>
+                  <div className="flex gap-2">
+                    {primaryProductId && (
+                      <Link to={`/products/${primaryProductId}`}>
+                        <Button variant="secondary" className="text-xs">
+                          {t.common.viewDetails}
+                        </Button>
+                      </Link>
                     )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Button variant="whatsapp" className="text-xs">
-                      <MessageCircle className="h-4 w-4" />
-                      {t.common.whatsappInquiry}
-                    </Button>
-                  </a>
+                    <a
+                      href={buildWhatsAppUrl(settings.whatsappNumber, bundleInquiry)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Button variant="whatsapp" className="text-xs">
+                        <MessageCircle className="h-4 w-4" />
+                        {t.common.whatsappInquiry}
+                      </Button>
+                    </a>
+                  </div>
                 </div>
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </div>
   );

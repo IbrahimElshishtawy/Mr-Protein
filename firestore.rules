@@ -119,8 +119,12 @@ rules_version = '2';
 //   - updatedAt: string (optional, <= 50)
 //
 // Collection: orders/{orderId} (private — admin read/write only; public via Admin SDK)
-//   - id, orderRef, customer, items, subtotal, deliveryCost, total,
+//   - id, orderRef, idempotencyKey (optional, string <= 128), customer,
+//     productIds (optional, list <= 100), items, subtotal, deliveryCost, total,
 //     hasUnpricedItems, currency, status, adminNotes, publicNote, createdAt, updatedAt
+//
+// Collection: orderIdempotency/{keyHash} (Admin SDK only — all client access denied)
+//   - orderId, orderRef, createdAt
 //
 // Collection: customers/{customerId} (private — admin read/write only)
 //   - id, name, phone, governorate, city, ordersCount, lastOrderRef, lastOrderAt, updatedAt
@@ -389,9 +393,9 @@ service cloud.firestore {
 
     function isValidOrder(data) {
       return hasOnlyAllowedFields([
-          'id', 'orderRef', 'customer', 'items', 'subtotal', 'deliveryCost',
-          'total', 'hasUnpricedItems', 'currency', 'status', 'adminNotes',
-          'publicNote', 'createdAt', 'updatedAt'
+          'id', 'orderRef', 'idempotencyKey', 'customer', 'productIds', 'items',
+          'subtotal', 'deliveryCost', 'total', 'hasUnpricedItems', 'currency',
+          'status', 'adminNotes', 'publicNote', 'createdAt', 'updatedAt'
         ]) &&
         hasRequiredFields([
           'orderRef', 'customer', 'items', 'hasUnpricedItems',
@@ -399,7 +403,9 @@ service cloud.firestore {
         ]) &&
         isValidOptionalString(data, 'id', 1, 128) &&
         isValidString(data.orderRef, 1, 50) &&
+        isValidOptionalString(data, 'idempotencyKey', 0, 128) &&
         data.customer is map &&
+        (!('productIds' in data) || isValidList(data.productIds, 100)) &&
         isValidList(data.items, 100) &&
         isValidOptionalNullableNumber(data, 'subtotal', 0) &&
         isValidOptionalNullableNumber(data, 'deliveryCost', 0) &&
@@ -521,6 +527,11 @@ service cloud.firestore {
       allow read: if isAdmin();
       allow create, update: if isAdmin() && isValidOrderStatusHistory(request.resource.data);
       allow delete: if isAdmin();
+    }
+
+    // Order idempotency locks (Admin SDK only)
+    match /orderIdempotency/{keyHash} {
+      allow read, write: if false;
     }
 
     // Admin user registry (provisioned via Admin SDK script only)

@@ -1,9 +1,22 @@
+import crypto from 'node:crypto';
 import { cert, getApps, initializeApp, type App } from 'firebase-admin/app';
 import { getAuth, type DecodedIdToken } from 'firebase-admin/auth';
-import { getFirestore } from 'firebase-admin/firestore';
+import { getFirestore, type Firestore } from 'firebase-admin/firestore';
 import type { VercelRequest } from '@vercel/node';
 
 let adminApp: App | null = null;
+let testDbOverride: Firestore | null = null;
+let testAuthVerifierOverride: ((token: string) => Promise<DecodedIdToken | null>) | null = null;
+
+export function setAdminDbForTests(db: Firestore | null) {
+  testDbOverride = db;
+}
+
+export function setAdminAuthVerifierForTests(
+  fn: ((token: string) => Promise<DecodedIdToken | null>) | null
+) {
+  testAuthVerifierOverride = fn;
+}
 
 export function getAdminApp(): App {
   if (adminApp) return adminApp;
@@ -26,7 +39,8 @@ export function getAdminApp(): App {
   return adminApp;
 }
 
-export function getAdminDb() {
+export function getAdminDb(): Firestore {
+  if (testDbOverride) return testDbOverride;
   return getFirestore(getAdminApp());
 }
 
@@ -37,8 +51,10 @@ export async function verifyAdminRequest(req: VercelRequest): Promise<DecodedIdT
   if (!token) return null;
 
   try {
-    const decoded = await getAuth(getAdminApp()).verifyIdToken(token, true);
-    if (decoded.admin === true || decoded.role === 'admin') {
+    const decoded = testAuthVerifierOverride
+      ? await testAuthVerifierOverride(token)
+      : await getAuth(getAdminApp()).verifyIdToken(token, true);
+    if (decoded && (decoded.admin === true || decoded.role === 'admin')) {
       return decoded;
     }
     return null;
@@ -55,13 +71,39 @@ export function normalizePhoneServer(raw: string): string {
   return digits;
 }
 
+export function hasMinimumDigits(raw: string, minDigits = 8): boolean {
+  return raw.replace(/\D/g, '').length >= minDigits;
+}
+
+export function timingSafeEqualStrings(a: string, b: string): boolean {
+  const bufA = new Uint8Array(Buffer.from(a, 'utf8'));
+  const bufB = new Uint8Array(Buffer.from(b, 'utf8'));
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+export function hashIdempotencyKey(key: string): string {
+  return crypto.createHash('sha256').update(key).digest('hex');
+}
+
 export function generateOrderRef(): string {
   const now = new Date();
   const y = now.getUTCFullYear();
   const m = String(now.getUTCMonth() + 1).padStart(2, '0');
   const d = String(now.getUTCDate()).padStart(2, '0');
-  const rand = String(Math.floor(1000 + Math.random() * 9000));
+  const rand = String(crypto.randomInt(1000, 10000));
   return `MRP-${y}${m}${d}-${rand}`;
+}
+
+export function getClientIp(req: VercelRequest): string {
+  const forwarded = req.headers['x-forwarded-for'];
+  if (typeof forwarded === 'string' && forwarded.trim()) {
+    return forwarded.split(',')[0].trim();
+  }
+  if (Array.isArray(forwarded) && forwarded[0]) {
+    return forwarded[0].trim();
+  }
+  return req.socket?.remoteAddress || 'unknown';
 }
 
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();
@@ -76,4 +118,8 @@ export function checkRateLimit(key: string, maxRequests = 12, windowMs = 60_000)
   if (entry.count >= maxRequests) return false;
   entry.count += 1;
   return true;
+}
+
+export function resetRateLimitForTests() {
+  rateBuckets.clear();
 }
