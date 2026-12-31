@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { MessageCircle, MessageSquareText, Minimize2, Send, ShieldCheck, X } from 'lucide-react';
+import { useBag } from '@/contexts/BagContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useSiteSettings } from '@/contexts/SiteSettingsContext';
 import { ensureAnonymousUser, isFirebaseConfigured } from '@/lib/firebase';
@@ -28,6 +29,7 @@ const CATEGORIES: Array<{ value: SupportCategory; ar: string; en: string }> = [
 ];
 
 export function LiveSupportWidget() {
+  const { isDrawerOpen } = useBag();
   const { lang } = useLanguage();
   const { settings: siteSettings } = useSiteSettings();
   const [isOpen, setIsOpen] = useState(false);
@@ -202,8 +204,10 @@ export function LiveSupportWidget() {
   );
   const isOnline = settings.onlineAdminCount > 0 && hasFreshHeartbeat;
 
+  if (isDrawerOpen) return null;
+
   return (
-    <div className="fixed bottom-5 end-5 z-50">
+    <div className="fixed bottom-5 end-5 z-40">
       {!isOpen ? (
         <button
           type="button"
