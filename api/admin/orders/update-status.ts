@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { getAdminDb, verifyAdminRequest } from '../../_lib/firebaseAdmin';
+import { getAdminDb, verifyAdminRequest } from '../../_lib/firebaseAdmin.js';
 
 const updateStatusSchema = z.object({
   orderId: z.string().trim().min(1),

@@ -3,7 +3,7 @@ import type { VercelRequest } from '@vercel/node';
 import { getAppCheck } from 'firebase-admin/app-check';
 import { getAuth } from 'firebase-admin/auth';
 import type { Firestore } from 'firebase-admin/firestore';
-import { getAdminApp, getClientIp } from './firebaseAdmin';
+import { getAdminApp, getClientIp } from './firebaseAdmin.js';
 
 export interface SupportAuthContext {
   uid: string;

@@ -8,7 +8,7 @@ import {
   hashIdempotencyKey,
   hasMinimumDigits,
   normalizePhoneServer,
-} from '../_lib/firebaseAdmin';
+} from '../_lib/firebaseAdmin.js';
 
 const createOrderSchema = z.object({
   idempotencyKey: z.string().trim().min(8).max(120),

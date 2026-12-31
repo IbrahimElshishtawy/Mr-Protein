@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { getAdminDb } from '../_lib/firebaseAdmin';
-import { verifyAppCheckHeader, verifySupportUser } from '../_lib/supportAuth';
+import { getAdminDb } from '../_lib/firebaseAdmin.js';
+import { verifyAppCheckHeader, verifySupportUser } from '../_lib/supportAuth.js';
 
 const schema = z.object({
   isOnline: z.boolean(),

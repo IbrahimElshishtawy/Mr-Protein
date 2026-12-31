@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { getAdminDb, getClientIp } from '../../_lib/firebaseAdmin';
+import { getAdminDb, getClientIp } from '../../_lib/firebaseAdmin.js';
 import {
   enforcePersistentRateLimit,
   isVisitorBlocked,
@@ -8,7 +8,7 @@ import {
   verifyAppCheckHeader,
   verifySupportUser,
   verifyTurnstileToken,
-} from '../../_lib/supportAuth';
+} from '../../_lib/supportAuth.js';
 
 const sendMessageSchema = z.object({
   conversationId: z.string().trim().min(1).max(128),

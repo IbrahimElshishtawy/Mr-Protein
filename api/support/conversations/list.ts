@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getAdminDb } from '../../_lib/firebaseAdmin';
-import { enforcePersistentRateLimit, verifyAppCheckHeader, verifySupportUser } from '../../_lib/supportAuth';
+import { getAdminDb } from '../../_lib/firebaseAdmin.js';
+import { enforcePersistentRateLimit, verifyAppCheckHeader, verifySupportUser } from '../../_lib/supportAuth.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {

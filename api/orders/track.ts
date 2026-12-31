@@ -7,7 +7,7 @@ import {
   hasMinimumDigits,
   normalizePhoneServer,
   timingSafeEqualStrings,
-} from '../_lib/firebaseAdmin';
+} from '../_lib/firebaseAdmin.js';
 
 const trackSchema = z.object({
   orderRef: z.string().trim().toUpperCase().regex(/^MRP-\d{8}-\d{4}$/),
