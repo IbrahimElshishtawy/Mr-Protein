@@ -135,6 +135,24 @@ rules_version = '2';
 // Collection: adminUsers/{userId} (read by admin or owner; write denied — Admin SDK only)
 //   - uid, email, role, provisionedAt
 //
+// Collection: supportConversations/{conversationId} (Admin SDK write only; admin or owner read)
+//   - visitorUid, status, createdAt, updatedAt, ...
+//
+// Subcollection: supportConversations/{conversationId}/messages/{messageId} (Admin SDK write only; admin or parent owner read)
+//   - senderType, text, createdAt, ...
+//
+// Subcollection: supportConversations/{conversationId}/internalNotes/{noteId} (Admin SDK write only; admin read only)
+//   - authorUid, note, createdAt, ...
+//
+// Collection: supportSettings/{docId} (public read; admin create/update only; delete denied)
+//   - welcomeMessage, schedule, onlineAdminCount, ...
+//
+// Collection: supportAgents/{uid} (Admin SDK write only; admin read only)
+//   - uid, email, name, online, ...
+//
+// Collections: chatRateLimits/{id}, chatBlockedVisitors/{uid}, chatTurnstileUsed/{id}, chatAbuseLogs/{id}
+//   - Anti-spam & security state (Admin SDK only — all client access denied)
+//
 // ===============================================================
 
 service cloud.firestore {
@@ -538,6 +556,56 @@ service cloud.firestore {
     match /adminUsers/{userId} {
       allow read: if isAdmin() || isOwner(userId);
       allow write: if false;
+    }
+
+    // ===============================================================
+    // MR PROTEIN Live Support System
+    // ===============================================================
+
+    // Live support conversations (mutations via trusted Vercel Admin SDK endpoints only)
+    match /supportConversations/{conversationId} {
+      allow read: if isAdmin() || (isAuthenticated() && resource.data.visitorUid == request.auth.uid);
+      allow write: if false;
+
+      match /messages/{messageId} {
+        allow read: if isAdmin() || (isAuthenticated() && get(/databases/$(database)/documents/supportConversations/$(conversationId)).data.visitorUid == request.auth.uid);
+        allow write: if false;
+      }
+
+      match /internalNotes/{noteId} {
+        allow read: if isAdmin();
+        allow write: if false;
+      }
+    }
+
+    // Public live support settings (welcome message, schedule, onlineAdminCount; no PII)
+    match /supportSettings/{docId} {
+      allow read: if true;
+      allow create, update: if isAdmin();
+      allow delete: if false;
+    }
+
+    // Support agents registry (managed via Admin SDK only)
+    match /supportAgents/{uid} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // Anti-spam & security state collections (Admin SDK only)
+    match /chatRateLimits/{id} {
+      allow read, write: if false;
+    }
+
+    match /chatBlockedVisitors/{uid} {
+      allow read, write: if false;
+    }
+
+    match /chatTurnstileUsed/{id} {
+      allow read, write: if false;
+    }
+
+    match /chatAbuseLogs/{id} {
+      allow read, write: if false;
     }
 
     // Default deny-all fallback

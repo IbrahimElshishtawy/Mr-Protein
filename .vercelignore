@@ -1,0 +1,5 @@
+منتجات الشعر/
+docs/
+scripts/optimize-images.py
+.env.local
+*.log

@@ -44,7 +44,17 @@ npm run optimize:images
    node scripts/seed-firestore.mjs
    ```
 
-## 4. Vercel Deployment
+## 4. Live Support & Human Verification Setup
+
+1. Enable **Anonymous Authentication** in **Firebase Console → Authentication → Sign-in method** (alongside Email/Password for Admins).
+2. Enable **Firebase App Check** (reCAPTCHA v3) and set `VITE_FIREBASE_RECAPTCHA_SITE_KEY`.
+3. Create a **Cloudflare Turnstile** widget (Managed mode) for your production domain + `localhost`, and configure:
+   - `VITE_TURNSTILE_SITE_KEY` (frontend public key)
+   - `TURNSTILE_SECRET_KEY` (Vercel server-only secret)
+   - `TURNSTILE_HOSTNAMES` (comma-separated allowed hostnames, e.g. `mr-protein.vercel.app`)
+4. Access the Admin Live Support Inbox at `/admin/support` (requires Admin custom claim).
+
+## 5. Vercel Deployment
 
 1. Connect the GitHub repository to Vercel.
 2. Add all variables from `.env.example` in **Vercel Project Settings -> Environment Variables**:

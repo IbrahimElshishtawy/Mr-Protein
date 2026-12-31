@@ -226,3 +226,5 @@ export interface CustomerSummary {
   lastOrderRef: string;
   lastOrderAt: string;
 }
+
+export * from './support';

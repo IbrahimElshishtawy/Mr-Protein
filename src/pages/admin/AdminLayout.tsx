@@ -11,6 +11,7 @@ import {
   Image as ImageIcon,
   FileText,
   Megaphone,
+  MessageSquareText,
   Settings,
   LogOut,
   Menu,
@@ -21,6 +22,7 @@ import { useAuth } from '@/contexts/AuthContext';
 const ADMIN_LINKS = [
   { to: '/admin/dashboard', label: 'لوحة المؤشرات', icon: LayoutDashboard },
   { to: '/admin/orders', label: 'الطلبات', icon: ShoppingCart },
+  { to: '/admin/support', label: 'الدعم المباشر', icon: MessageSquareText },
   { to: '/admin/products', label: 'المنتجات', icon: Package },
   { to: '/admin/categories', label: 'الفئات', icon: FolderTree },
   { to: '/admin/collections', label: 'المجموعات', icon: Layers },

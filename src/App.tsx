@@ -59,6 +59,9 @@ const AdminPromotionsPage = lazy(() =>
 const AdminSettingsPage = lazy(() =>
   import('@/pages/admin/AdminSettingsPage').then((m) => ({ default: m.AdminSettingsPage }))
 );
+const AdminSupportPage = lazy(() =>
+  import('@/pages/admin/AdminSupportPage').then((m) => ({ default: m.AdminSupportPage }))
+);
 
 export function App() {
   return (
@@ -89,6 +92,7 @@ export function App() {
                       <Route path="media" element={<AdminMediaPage />} />
                       <Route path="content" element={<AdminContentPage />} />
                       <Route path="promotions" element={<AdminPromotionsPage />} />
+                      <Route path="support" element={<AdminSupportPage />} />
                       <Route path="settings" element={<AdminSettingsPage />} />
                     </Route>
                   </Route>
