@@ -3,3 +3,4 @@ docs/
 scripts/optimize-images.py
 .env.local
 *.log
+*firebase-adminsdk*.json
